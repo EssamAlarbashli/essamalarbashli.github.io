@@ -65,7 +65,7 @@ export function HikingSeekers() {
   useStage(ref, render);
 
   return (
-    <section className="stage hiking" id="hiking" ref={ref} style={{ height: '680svh' }} aria-label={hiking.title}>
+    <section className="stage hiking" id="hiking" ref={ref} style={{ height: '360svh' }} aria-label={hiking.title}>
       <div className="pin">
         <svg className="land" aria-hidden="true">
           <g data-far="0.3"><path d={FAR} fill="#cbd8b0" /></g>
@@ -73,9 +73,9 @@ export function HikingSeekers() {
           <g data-far="1">
             <path d={HILL} fill="#2f4a26" />
             <path d={TRAIL} fill="none" stroke="#8fa873" strokeWidth="5" strokeDasharray="4 16" strokeLinecap="round" />
-            <path className="trail" d={TRAIL} fill="none" stroke="#ffb81f" strokeWidth="8" strokeLinecap="round" />
-            <g className="flag" transform="translate(3120 430)"><path d="M0 0V-120" stroke="#17150f" strokeWidth="6" /><path d="M0-120 78-96 0-70Z" fill="#ffb81f" /><text x="24" y="-142" textAnchor="middle" fill="#1b2a16">{hiking.hike}</text></g>
-            <g className="walker"><circle r="26" fill="#ffb81f" opacity=".35" /><circle r="13" fill="#fff" stroke="#17150f" strokeWidth="5" /><text className="climb" x="-10" y="82">+0 m</text></g>
+            <path className="trail" d={TRAIL} fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" />
+            <g className="flag" transform="translate(3120 430)"><path d="M0 0V-120" stroke="#17150f" strokeWidth="6" /><path d="M0-120 78-96 0-70Z" fill="#2740e8" /><text x="24" y="-142" textAnchor="middle" fill="#1b2a16">{hiking.hike}</text></g>
+            <g className="walker"><circle r="26" fill="#fff" opacity=".35" /><circle r="13" fill="#fff" stroke="#17150f" strokeWidth="5" /><text className="climb" x="-10" y="82">+0 m</text></g>
           </g>
         </svg>
 

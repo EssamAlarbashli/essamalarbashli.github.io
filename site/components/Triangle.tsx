@@ -12,7 +12,7 @@ import { useStage, type StageInfo } from '@/lib/scroll';
  *   0.46–0.66  a seam crosses the screen and the English page becomes the Arabic one
  *   0.72–1.00  the admin portal comes forward
  */
-const STRIPES = ['#f5a11d', '#ef6a2c', '#e6452f', '#d92c7a', '#a12fa8', '#5b3bc4', '#2f62d6', '#1fa3dc'];
+const STRIPES = ['#f0803a', '#ef6a2c', '#e6452f', '#d92c7a', '#a12fa8', '#5b3bc4', '#2f62d6', '#1fa3dc'];
 const CAPTIONS: [number, number, number, number][] = [
   [0.18, 0.23, 0.42, 0.45],
   [0.46, 0.5, 0.68, 0.71],
@@ -66,7 +66,7 @@ export function Triangle() {
   useStage(ref, render);
 
   return (
-    <section className="stage triangle" id="triangle" ref={ref} style={{ height: '560svh' }} aria-label={triangle.title}>
+    <section className="stage triangle" id="triangle" ref={ref} style={{ height: '320svh' }} aria-label={triangle.title}>
       <div className="pin">
         <div className="stripes" aria-hidden="true">{STRIPES.map((c) => <i key={c} style={{ background: c }} />)}</div>
 

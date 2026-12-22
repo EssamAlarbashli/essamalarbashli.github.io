@@ -1,10 +1,10 @@
 'use client';
 
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { club } from '@/content';
 import { asset } from '@/lib/asset';
 import { clamp, range } from '@/lib/math';
-import { useStage, type StageInfo } from '@/lib/scroll';
+import { prefersReducedMotion, useStage, type StageInfo } from '@/lib/scroll';
 
 /** Scrolling down slides the cards sideways. */
 export function Club() {
@@ -19,14 +19,25 @@ export function Club() {
     track.querySelectorAll<HTMLElement>('li').forEach((li) => {
       const off = (track.offsetLeft + li.offsetLeft + li.offsetWidth / 2 + x) / vw - 0.5;
       li.style.transform = `rotate(${clamp(off, -1, 1) * 5}deg) translate3d(0, ${Math.abs(off) * 26}px, 0)`;
-      const img = li.querySelector('img');
-      if (img) img.style.transform = `translate3d(${off * -50}px, 0, 0) scale(1.14)`;
+      li.querySelector('img')!.style.transform = `translate3d(${off * -34}px, 0, 0) scale(1.1)`;
     });
   }, []);
   useStage(ref, render);
 
+  // The clip only plays while it is on screen.
+  useEffect(() => {
+    const video = ref.current!.querySelector('video');
+    if (!video || prefersReducedMotion()) return;
+    const watch = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
+    watch.observe(video);
+    return () => watch.disconnect();
+  }, []);
+
   return (
-    <section className="stage club" id="club" ref={ref} style={{ height: '360svh' }}>
+    <section className="stage club" id="club" ref={ref} style={{ height: '270svh' }}>
       <div className="pin">
         <div className="lead">
           <h2>{club.title}</h2>
@@ -34,8 +45,11 @@ export function Club() {
         </div>
         <ul className="track">
           {club.cards.map((card) => (
-            <li key={card.title} data-tone={card.tone}>
-              {card.image && <div className="photo"><img src={asset(card.image)} alt={card.alt} width={1500} height={1000} loading="lazy" /></div>}
+            <li key={card.title} data-wide={card.video ? '' : undefined}>
+              <div className="photo">
+                <div><img src={asset(card.image)} alt={card.alt} loading="lazy" /></div>
+                {card.video && <video src={asset(card.video)} poster={asset(card.poster!)} muted loop playsInline preload="none" aria-label="Short clip of talks at ARC’26" />}
+              </div>
               <h3>{card.title}</h3>
               <p>{card.body}</p>
             </li>

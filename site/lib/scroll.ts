@@ -17,7 +17,7 @@ export const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function startScroll() {
-  if (!prefersReducedMotion()) lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.9 });
+  if (!prefersReducedMotion()) lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1.1 });
   let raf = 0;
   const loop = (time: number) => {
     lenis?.raf(time);

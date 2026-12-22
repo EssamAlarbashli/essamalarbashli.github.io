@@ -3,8 +3,9 @@ import { BuildStage } from '@/components/BuildStage';
 import { Club } from '@/components/Club';
 import { Contact } from '@/components/Contact';
 import { HikingSeekers } from '@/components/HikingSeekers';
-import { Intro } from '@/components/Intro';
 import { ScrollRoot } from '@/components/ScrollRoot';
+import { Sites } from '@/components/Sites';
+import { Skills } from '@/components/Skills';
 import { SiteNav } from '@/components/SiteNav';
 import { Triangle } from '@/components/Triangle';
 import { hiking, triangle } from '@/content';
@@ -15,11 +16,12 @@ export default function Home() {
       <SiteNav />
       <main>
         <BuildStage />
-        <Intro />
+        <Skills />
         <div id="work">
           {triangle.show && <Triangle />}
           {hiking.show && <HikingSeekers />}
         </div>
+        <Sites />
         <Club />
         <Background />
       </main>

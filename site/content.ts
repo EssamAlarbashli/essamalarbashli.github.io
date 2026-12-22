@@ -31,8 +31,21 @@ export const hero = {
   draft: 'Your team can change this line.',
 };
 
-export const intro =
-  'I’m Essam. I draw the screens, write the code behind them, and leave the people who own the site with a panel they can run themselves.';
+export const intro = {
+  text: 'I’m Essam. I draw the screens, write the code behind them, and leave the people who own the site with a panel they can run themselves.',
+  image: '/img/arc26_03.webp',
+  alt: 'Essam filming with a handheld camera from the audience seats at ARC’26',
+};
+
+export const skills = {
+  title: 'What I work with',
+  groups: [
+    { title: 'Interface', items: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'React Native'] },
+    { title: 'Server and data', items: ['Node.js', 'PostgreSQL', 'SQL', 'Zod', 'Supabase', 'Payload CMS'] },
+    { title: 'AI and languages', items: ['Python', 'Machine learning models', 'C'] },
+    { title: 'Design and testing', items: ['Figma', 'UI/UX design', 'Arabic and English layouts', 'Playwright'] },
+  ],
+};
 
 export const triangle = {
   show: true,
@@ -66,15 +79,28 @@ export const hiking = {
   stack: 'Next.js, TypeScript, Payload CMS, PostgreSQL, Playwright',
 };
 
+export const sites = {
+  title: 'More websites, built with my club team.',
+  body: 'Our student club runs its own events, and each one gets its own website. I led the development team, and these are four from the past year.',
+  items: [
+    { title: 'Arena 26', body: 'A coding competition site with team registration, answer submissions and an admin dashboard.', part: 'I led the team. Fadi wrote most of the code.', stack: 'JavaScript, Node.js, Redis', image: '/img/site-arena.webp', height: 2500, alt: 'Arena 26 website: a dark opening with “Think fast, gain more”, then the challenge and the schedule', url: 'https://arena-26.vercel.app', urlLabel: 'Visit Arena 26' },
+    { title: 'Jammy Jam', body: 'A game jam site with registration, game submissions and a jury room for scoring.', part: 'I led the team and worked on the home page. Manar wrote most of the code, with Fadi, Fadel and other members.', stack: 'Next.js, TypeScript, Tailwind CSS, Supabase', image: '/img/site-jammy.webp', height: 2700, alt: 'Jammy Jam website in a retro pixel game style, with a blue sky and floating islands', url: 'https://github.com/NCSclub/Jammy-Jam', urlLabel: 'See the code' },
+    { title: 'Elevate 2026', body: 'The site for our two-day design competition, with a countdown to the start.', part: 'Fadel and I built it. I also designed the branding in Figma.', stack: 'Next.js, TypeScript, Tailwind CSS', image: '/img/site-elevate.webp', height: 1450, alt: 'Elevate website: “Where design elevates brands” on a light grid, like a design canvas' },
+    { title: 'Ignite', body: 'A three-day ideathon site with registration, project submissions and a dashboard for the organizers.', part: 'I oversaw the project. Manar, Fadi, Wassim and Salma built it.', stack: 'Next.js, TypeScript, Tailwind CSS, Supabase', image: '/img/site-ignite.webp', height: 1900, alt: 'Ignite website: “Where ideas ignite innovation” on black with orange sparks', url: 'https://github.com/NCSclub/ignite', urlLabel: 'See the code' },
+  ] as { title: string; body: string; part: string; stack: string; image: string; height: number; alt: string; url?: string; urlLabel?: string }[],
+};
+
 export const club = {
-  title: 'I also help run a student club.',
+  title: 'I also run the events.',
   body: 'I’m Vice President of the NIT Computer Society in Algiers, about 200 members. Before that I led its development team.',
   cards: [
-    { title: 'ARC’26', body: 'Media Manager for a two-day symposium on AI, robotics and cybersecurity. I ran the coverage and interviewed speakers.', image: '/img/arc26_03.webp', alt: 'Essam filming with a handheld camera from the audience seats at ARC’26' },
-    { title: 'Arena 26', body: 'I led the team behind the website for this coding event. Fadi wrote most of the code.', tone: 'ink' },
-    { title: 'Jammy Jam', body: 'I led the team behind this game jam’s website, with registration, submissions and a jury room. Manar wrote most of the code, with Fadi, Fadel and other members.', tone: 'cobalt' },
-    { title: 'Elevate 2026', body: 'A design competition I hosted. I also designed its branding in Figma.', tone: 'marigold' },
-  ],
+    { title: 'ARC’26', body: 'Media Manager for a two-day symposium on AI, robotics and cybersecurity. I ran the coverage and interviewed speakers.', image: '/img/arc26_01.webp', alt: 'Essam interviewing a speaker at ARC’26', video: '/img/arc26.mp4', poster: '/img/arc26-poster.webp' },
+    { title: 'NCS HACK 3.0', body: 'Event Manager for our three-day hackathon in June 2026: planning, budget, and fixing problems while teams built through the night.', image: '/img/ncshack.webp', alt: 'Essam with a teammate at NCS HACK' },
+    { title: 'Elevate 2026', body: 'I hosted this two-day design competition on stage, after helping build its website.', image: '/img/elevate.webp', alt: 'Essam on stage presenting “What is Elevate?”' },
+    { title: 'Arena', body: 'Code, logic and reverse coding against the clock. I led the team behind the website.', image: '/img/arena.webp', alt: 'Essam helping a participant at a laptop during Arena' },
+    { title: 'Jammy Jam', body: 'A seven-day game jam. I led the team behind its website.', image: '/img/jammy.webp', alt: 'Essam in front of the Jammy Jam banner' },
+    { title: 'Ignite', body: 'Event Manager for the December 2025 ideathon, and one of its presenters.', image: '/img/ignite.webp', alt: 'Essam speaking at a microphone at the Ignite ideathon' },
+  ] as { title: string; body: string; image: string; alt: string; video?: string; poster?: string }[],
 };
 
 export const background = {
@@ -87,7 +113,6 @@ export const background = {
   ],
   facts: [
     { title: 'Studying', body: 'Computer Science and AI at Numidia Institute of Technology, finishing in 2028.' },
-    { title: 'Building with', body: 'TypeScript, React, Next.js, PostgreSQL, Supabase, Payload CMS, Python, C and Figma. I train machine learning models in Python too.' },
     { title: 'Working on', body: 'ClothTech, an AI wardrobe app in React Native, and a first-person horror game in Unity with a student team.' },
     { title: 'Using AI', body: 'AI tools are part of how I work, and I can explain everything I build.' },
   ],
