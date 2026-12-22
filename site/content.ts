@@ -93,18 +93,23 @@ export const sites = {
 
 export const brand = {
   show: true,
-  title: 'Brand design, drawn from the first line.',
+  title: 'Brand design, down to the rules.',
   name: 'ADALYN Wellness Clinic',
-  body: 'A brand design for a clinic in Algiers: the logo, a palette of ivory, olive, gold and sage, and two directions for the business card.',
-  emblemAlt: 'ADALYN emblem: one gold line that forms a sleeping face, a sprig of leaves and a medical staff',
-  cards: [
-    { image: '/img/adalyn-frame.webp', alt: 'ADALYN business card on ivory with a fine gold frame and sage leaves in two corners' },
-    { image: '/img/adalyn-lines.webp', alt: 'ADALYN business card on ivory with flowing gold lines crossing two corners' },
-  ],
+  body: 'A brand guideline and business card for a doctor-led clinic in Algiers. It covers color, type, layout and tone of voice, in English, French and Arabic.',
+  card: { image: '/img/adalyn-card.webp', alt: 'ADALYN business card: the logo on warm linen, with blue watercolor flowers and a thin gold line in the corner' },
+  coloursNote: 'Mostly linen, then blue, with a touch of gold.',
+  // Shares come from the guideline's own proportion chart.
   colours: [
-    { name: 'Olive', hex: '#3f4032' },
-    { name: 'Gold', hex: '#b59966' },
-    { name: 'Sage', hex: '#8a8c6e' },
+    { name: 'Linen', hex: '#f7f0e8', share: 60 },
+    { name: 'Pale mist', hex: '#e3e9f3', share: 15 },
+    { name: 'Navy', hex: '#2e3f55', share: 13 },
+    { name: 'Dusty blue', hex: '#5d7e9c', share: 9 },
+    { name: 'Gold', hex: '#b58e4c', share: 3 },
+  ],
+  pages: [
+    { image: '/img/adalyn-logo.webp', alt: 'Guideline page: which backgrounds the logo can sit on, and which it can’t' },
+    { image: '/img/adalyn-type.webp', alt: 'Guideline page: the two typefaces, Cormorant Garamond and Readex Pro, in Latin and Arabic' },
+    { image: '/img/adalyn-voice.webp', alt: 'Guideline page: the same message set in English, French and Arabic' },
   ],
   event: {
     name: 'Elevate 2026',
@@ -131,14 +136,14 @@ export const club = {
   title: 'I also run the events.',
   body: 'I’m Vice President of the NIT Computer Society in Algiers, about 200 members. Before that I led its development team.',
   cards: [
-    { title: 'ARC’26', body: 'Media Manager for a two-day symposium on AI, robotics and cybersecurity. I ran the coverage and interviewed speakers.', image: '/img/arc26_01.webp', ratio: '1400 / 933', alt: 'Essam interviewing a speaker at ARC’26' },
-    { title: 'The talks', body: 'A few seconds from the main stage at ARC’26.', image: '/img/arc26-poster.webp', ratio: '720 / 640', alt: 'Short clip of talks at ARC’26', video: '/img/arc26.mp4' },
-    { title: 'Arena', body: 'Code, logic and reverse coding against the clock. I led the team behind the website.', image: '/img/arena.webp', ratio: '960 / 1280', alt: 'Essam helping a participant at a laptop during Arena' },
-    { title: 'NCS HACK 3.0', body: 'Event Manager for our three-day hackathon in June 2026: planning, budget, and fixing problems while teams built through the night.', image: '/img/ncshack.webp', ratio: '998 / 768', alt: 'Essam with a teammate at NCS HACK' },
-    { title: 'Elevate 2026', body: 'I hosted this two-day design competition on stage, after helping build its website.', image: '/img/elevate.webp', ratio: '960 / 1280', alt: 'Essam on stage presenting “What is Elevate?”' },
-    { title: 'Jammy Jam', body: 'A seven-day game jam. I led the team behind its website.', image: '/img/jammy.webp', ratio: '853 / 1280', alt: 'Essam in front of the Jammy Jam banner' },
-    { title: 'Ignite', body: 'Event Manager for the December 2025 ideathon, and one of its presenters.', image: '/img/ignite.webp', ratio: '1', alt: 'Essam speaking at a microphone at the Ignite ideathon' },
-  ] as { title: string; body: string; image: string; alt: string; ratio: string; video?: string }[],
+    { title: 'ARC’26', theme: 'arc', body: 'Media Manager for a two-day symposium on AI, robotics and cybersecurity. I ran the coverage and interviewed speakers.', image: '/img/arc26_01.webp', ratio: '1400 / 933', alt: 'Essam interviewing a speaker at ARC’26' },
+    { title: 'The talks', theme: 'arc', body: 'A few seconds from the main stage at ARC’26.', image: '/img/arc26-poster.webp', ratio: '720 / 640', alt: 'Short clip of talks at ARC’26', video: '/img/arc26.mp4' },
+    { title: 'Arena', theme: 'arena', logo: '/img/logo-arena.webp', body: 'Code, logic and reverse coding against the clock. I led the team behind the website.', image: '/img/arena.webp', ratio: '960 / 1280', alt: 'Essam helping a participant at a laptop during Arena' },
+    { title: 'NCS HACK 3.0', theme: 'hack', body: 'Event Manager for our three-day hackathon in June 2026: planning, budget, and fixing problems while teams built through the night.', image: '/img/ncshack.webp', ratio: '998 / 768', alt: 'Essam with a teammate at NCS HACK' },
+    { title: 'Elevate 2026', theme: 'elevate', logo: '/img/logo-elevate.webp', body: 'I hosted this two-day design competition on stage, after helping build its website.', image: '/img/elevate.webp', ratio: '960 / 1280', alt: 'Essam on stage presenting “What is Elevate?”' },
+    { title: 'Jammy Jam', theme: 'jammy', logo: '/img/logo-jammy.webp', body: 'A seven-day game jam. I led the team behind its website.', image: '/img/jammy.webp', ratio: '853 / 1280', alt: 'Essam in front of the Jammy Jam banner' },
+    { title: 'Ignite', theme: 'ignite', logo: '/img/logo-ignite.webp', body: 'Event Manager for the December 2025 ideathon, and one of its presenters.', image: '/img/ignite.webp', ratio: '1', alt: 'Essam speaking at a microphone at the Ignite ideathon' },
+  ] as { title: string; body: string; image: string; alt: string; ratio: string; theme: string; logo?: string; video?: string }[],
 };
 
 export const background = {

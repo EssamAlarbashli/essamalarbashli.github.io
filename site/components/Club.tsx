@@ -44,13 +44,14 @@ export function Club() {
         </div>
         <ul className="track">
           {club.cards.map((card) => (
-            <li key={card.title}>
+            <li key={card.title} data-theme={card.theme}>
               {card.video ? (
                 <video src={asset(card.video)} poster={asset(card.image)} muted loop playsInline preload="none" aria-label={card.alt} style={{ aspectRatio: card.ratio }} />
               ) : (
                 <img src={asset(card.image)} alt={card.alt} loading="lazy" style={{ aspectRatio: card.ratio }} />
               )}
               <div className="words">
+                {card.logo && <img src={asset(card.logo)} alt="" loading="lazy" />}
                 <h3>{card.title}</h3>
                 <p>{card.body}</p>
               </div>

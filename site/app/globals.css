@@ -181,24 +181,25 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
 .sites .note { margin-top: 10px; }
 
 /* ---------- brand design ---------- */
-.brand { background: #f6f2e8; color: #3f4032; padding: 15svh var(--pad); }
-.brand .lead { max-width: 1050px; }
-.adalyn { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(24px, 5vw, 84px); align-items: center; margin-top: 8svh; }
-.emblem { width: min(82%, 48svh); margin: 0 auto; fill: none; stroke: #a18c61; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.emblem path { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw, 1)); }
-.emblem circle { fill: #b59966; stroke: none; transform-origin: 70px 51px; transform: scale(var(--dot, 1)); }
-.cards { position: relative; aspect-ratio: 1.22; }
-.cards img { position: absolute; width: 80%; height: auto; border-radius: 6px; box-shadow: 0 24px 60px rgb(63 64 50 / 0.24); will-change: transform; }
-.cards img:first-child { left: 0; top: 0; }
-.cards img:last-child { right: 0; bottom: 0; }
+.brand { position: relative; overflow: hidden; background: #f7f0e8; color: #2e3f55; padding: 15svh var(--pad); }
+.brand .lead { max-width: 60%; }
+.floral { position: absolute; top: 0; right: 0; width: clamp(190px, 34vw, 620px); height: auto; mix-blend-mode: multiply; }
+/* The guideline says the logo is never rotated, recolored or redrawn, so the card only slides. */
+.adalyn { position: relative; display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(24px, 5vw, 84px); align-items: end; margin-top: 12svh; }
+.card { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 24px 60px rgb(46 63 85 / 0.2); transform: translate3d(0, calc(var(--rise, 0) * 90px), 0); }
 .brand h3 { margin-bottom: 10px; }
-.brand .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px clamp(24px, 5vw, 84px); align-items: end; margin-top: 6svh; }
-.brand .about p { max-width: 36em; }
+.palette { margin-top: 9svh; }
+.palette p { margin-top: 14px; }
+.swatches { display: flex; clip-path: inset(0 calc((1 - var(--spread, 1)) * 100%) 0 0); border: 1px solid rgb(46 63 85 / 0.18); }
+.swatches li { flex: 1 1 0; height: clamp(64px, 13svh, 120px); }
+.pages { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 32px); margin-top: 7svh; }
+.pages img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 14px 40px rgb(46 63 85 / 0.14); }
+.pages img:nth-child(1) { transform: translate3d(0, calc(var(--rise, 0) * 50px), 0); }
+.pages img:nth-child(2) { transform: translate3d(0, calc(var(--rise, 0) * 110px), 0); }
+.pages img:nth-child(3) { transform: translate3d(0, calc(var(--rise, 0) * 170px), 0); }
 .brand .event { display: grid; grid-template-columns: 1fr auto 1.1fr; gap: clamp(20px, 3vw, 48px); align-items: end; margin-top: 12svh; }
-.brand .event img { width: 100%; height: min(38vw, 62svh); object-fit: cover; object-position: 50% 0; border-radius: 14px; box-shadow: 0 24px 60px rgb(63 64 50 / 0.18); }
+.brand .event img { width: 100%; height: min(38vw, 62svh); object-fit: cover; object-position: 50% 0; border-radius: 14px; box-shadow: 0 24px 60px rgb(46 63 85 / 0.18); }
 .brand .event img:nth-child(2) { width: auto; }
-.swatches { display: flex; }
-.swatches li { flex: 1; height: 84px; }
 
 /* ---------- game ---------- */
 .game, .game .pin { background: #000; color: #fff; }
@@ -232,10 +233,36 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
   .track { gap: 32px; padding-left: var(--pad); width: max-content; }
   .track li { height: auto; flex-direction: column; }
   .track li > img, .track li > video { height: 44svh; }
-  .words { width: 0; min-width: 100%; justify-content: flex-start; padding: 22px 22px 26px; }
+  .words { flex: 1; width: 0; min-width: 100%; justify-content: flex-start; padding: 22px 22px 26px; }
   .track p { font-size: 15px; max-width: 74vw; }
 }
 @media (orientation: portrait) and (max-height: 720px) { .club .lead p { display: none; } }
+
+/* Each box wears its event's own colours and shapes, taken from the event's site and posters. */
+.words { position: relative; background: #fff; background-repeat: no-repeat; }
+.words > img { position: absolute; top: clamp(24px, 2.6vw, 44px); left: clamp(24px, 2.6vw, 44px); width: 62%; height: auto; }
+[data-theme='arc'] .words { color: #fff; background: linear-gradient(0deg, #1b33c4 44%, transparent 78%), linear-gradient(104deg, transparent 36%, #4fc3f7 36.3% 47%, transparent 47.3% 55%, #a5ecfb 55.3% 71%, transparent 71.3% 79%, #4fc3f7 79.3% 92%, transparent 92.3%), #1b33c4; }
+[data-theme='arena'] .words { color: #fff; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 160'%3E%3Cg fill='%2312c9b4'%3E%3Cpath d='M190 0h10v10h-10z'/%3E%3Cpath d='M200 0h10v10h-10z'/%3E%3Cpath d='M250 0h10v10h-10z'/%3E%3Cpath d='M260 0h10v10h-10z'/%3E%3Cpath d='M270 0h10v10h-10z'/%3E%3Cpath d='M280 0h10v10h-10z'/%3E%3Cpath d='M290 0h10v10h-10z'/%3E%3Cpath d='M170 10h10v10h-10z'/%3E%3Cpath d='M180 10h10v10h-10z'/%3E%3Cpath d='M200 10h10v10h-10z'/%3E%3Cpath d='M230 10h10v10h-10z'/%3E%3Cpath d='M250 10h10v10h-10z'/%3E%3Cpath d='M260 10h10v10h-10z'/%3E%3Cpath d='M270 10h10v10h-10z'/%3E%3Cpath d='M280 10h10v10h-10z'/%3E%3Cpath d='M290 10h10v10h-10z'/%3E%3Cpath d='M140 20h10v10h-10z'/%3E%3Cpath d='M200 20h10v10h-10z'/%3E%3Cpath d='M210 20h10v10h-10z'/%3E%3Cpath d='M240 20h10v10h-10z'/%3E%3Cpath d='M260 20h10v10h-10z'/%3E%3Cpath d='M280 20h10v10h-10z'/%3E%3Cpath d='M290 20h10v10h-10z'/%3E%3Cpath d='M150 30h10v10h-10z'/%3E%3Cpath d='M160 30h10v10h-10z'/%3E%3Cpath d='M190 30h10v10h-10z'/%3E%3Cpath d='M200 30h10v10h-10z'/%3E%3Cpath d='M220 30h10v10h-10z'/%3E%3Cpath d='M240 30h10v10h-10z'/%3E%3Cpath d='M250 30h10v10h-10z'/%3E%3Cpath d='M270 30h10v10h-10z'/%3E%3Cpath d='M290 30h10v10h-10z'/%3E%3Cpath d='M150 40h10v10h-10z'/%3E%3Cpath d='M250 40h10v10h-10z'/%3E%3Cpath d='M260 40h10v10h-10z'/%3E%3Cpath d='M150 50h10v10h-10z'/%3E%3Cpath d='M170 50h10v10h-10z'/%3E%3Cpath d='M200 50h10v10h-10z'/%3E%3Cpath d='M210 50h10v10h-10z'/%3E%3Cpath d='M260 50h10v10h-10z'/%3E%3Cpath d='M270 50h10v10h-10z'/%3E%3Cpath d='M290 50h10v10h-10z'/%3E%3Cpath d='M140 60h10v10h-10z'/%3E%3Cpath d='M150 60h10v10h-10z'/%3E%3Cpath d='M200 60h10v10h-10z'/%3E%3Cpath d='M240 60h10v10h-10z'/%3E%3Cpath d='M270 60h10v10h-10z'/%3E%3Cpath d='M280 60h10v10h-10z'/%3E%3Cpath d='M290 60h10v10h-10z'/%3E%3Cpath d='M200 70h10v10h-10z'/%3E%3Cpath d='M220 70h10v10h-10z'/%3E%3Cpath d='M230 70h10v10h-10z'/%3E%3Cpath d='M250 70h10v10h-10z'/%3E%3Cpath d='M290 70h10v10h-10z'/%3E%3Cpath d='M230 80h10v10h-10z'/%3E%3Cpath d='M270 80h10v10h-10z'/%3E%3Cpath d='M280 80h10v10h-10z'/%3E%3Cpath d='M290 80h10v10h-10z'/%3E%3Cpath d='M140 90h10v10h-10z'/%3E%3Cpath d='M150 90h10v10h-10z'/%3E%3Cpath d='M210 90h10v10h-10z'/%3E%3Cpath d='M280 90h10v10h-10z'/%3E%3Cpath d='M210 100h10v10h-10z'/%3E%3Cpath d='M220 100h10v10h-10z'/%3E%3Cpath d='M290 100h10v10h-10z'/%3E%3Cpath d='M230 110h10v10h-10z'/%3E%3Cpath d='M240 110h10v10h-10z'/%3E%3Cpath d='M250 110h10v10h-10z'/%3E%3Cpath d='M270 110h10v10h-10z'/%3E%3Cpath d='M280 110h10v10h-10z'/%3E%3Cpath d='M260 120h10v10h-10z'/%3E%3Cpath d='M280 120h10v10h-10z'/%3E%3Cpath d='M250 130h10v10h-10z'/%3E%3Cpath d='M210 140h10v10h-10z'/%3E%3Cpath d='M290 140h10v10h-10z'/%3E%3Cpath d='M260 150h10v10h-10z'/%3E%3C/g%3E%3C/svg%3E") 100% 0 / 100% auto no-repeat, #050607; }
+[data-theme='arena'] .words > img { width: 48%; mix-blend-mode: screen; }
+[data-theme='arena'] h3 { color: #22d9c3; }
+[data-theme='hack'] .words { color: #fff; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 240'%3E%3Cg fill='none' stroke-width='2.5'%3E%3Cpath d='M300 30H190L150 70H95' stroke='%23ff2fa8'/%3E%3Ccircle cx='90' cy='70' r='5' stroke='%23ff2fa8'/%3E%3Cpath d='M300 54H206L160 100H125' stroke='%23ff2fa8'/%3E%3Ccircle cx='120' cy='100' r='5' stroke='%23ff2fa8'/%3E%3Cpath d='M300 80H222L170 132H75' stroke='%2335d6e8'/%3E%3Ccircle cx='70' cy='132' r='5' stroke='%2335d6e8'/%3E%3Cpath d='M300 106H238L196 148V175' stroke='%23ff2fa8'/%3E%3Ccircle cx='196' cy='180' r='5' stroke='%23ff2fa8'/%3E%3Cpath d='M300 132H254L236 150V206' stroke='%2335d6e8'/%3E%3Ccircle cx='236' cy='211' r='5' stroke='%2335d6e8'/%3E%3C/g%3E%3Cg stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M34 34h62' stroke='%23ff2fa8'/%3E%3Cpath d='M116 34h8' stroke='%2335d6e8'/%3E%3C/g%3E%3C/svg%3E") 100% 0 / 100% auto no-repeat, linear-gradient(200deg, #4a1277, #1a0a36 62%); }
+[data-theme='elevate'] .words { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 44'%3E%3Crect x='1' y='1' width='208' height='42' rx='9' fill='%23cfe3f8' stroke='%238fb6e6' stroke-width='1.5'/%3E%3Crect x='9' y='8' width='28' height='28' rx='6' fill='%232142a8'/%3E%3Cpath d='M18 15l12 5-5 2-2 5z' fill='%23fff'/%3E%3Cg fill='none' stroke='%232142a8' stroke-width='2'%3E%3Cpath d='M52 15v15M59 15v15M48 19h15M48 26h15'/%3E%3Crect x='82' y='15' width='15' height='15'/%3E%3Cpath d='M117 30l3-8 8-8 4 4-8 8z'/%3E%3Cpath d='M150 16h13M156.500 16v14'/%3E%3Ccircle cx='185' cy='22' r='7.500'/%3E%3C/g%3E%3C/svg%3E") 50% 38% / 74% auto no-repeat, linear-gradient(#dfe7f1 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, #dfe7f1 1px, transparent 1px) 0 0 / 28px 28px, #fff; }
+[data-theme='elevate'] .words > img { width: 74%; mix-blend-mode: multiply; }
+[data-theme='elevate'] h3 { color: #2142a8; }
+[data-theme='jammy'] .words { color: #fff; background: linear-gradient(0deg, #1c40c0 34%, rgb(28 64 192 / 0) 60%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Cg transform='translate%28196 10%29 scale%282.4%29'%3E%3Cpath fill='%23fff' d='M4 10h4V6h4V3h8V1h10v2h4v4h6v3h6v4h4v4H0v-4h4z'/%3E%3Cpath fill='%23bfe0ff' d='M0 18h50v2H4v-2zM10 14h8v2h-8zM28 13h12v2H28z'/%3E%3C/g%3E%3Cg transform='translate%28-34 150%29 scale%282.2%29'%3E%3Cpath fill='%23fff' d='M4 10h4V6h4V3h8V1h10v2h4v4h6v3h6v4h4v4H0v-4h4z'/%3E%3Cpath fill='%23bfe0ff' d='M0 18h50v2H4v-2zM10 14h8v2h-8zM28 13h12v2H28z'/%3E%3C/g%3E%3Cg transform='translate%28214 214%29 scale%281.9%29'%3E%3Cpath fill='%23fff' d='M4 10h4V6h4V3h8V1h10v2h4v4h6v3h6v4h4v4H0v-4h4z'/%3E%3Cpath fill='%23bfe0ff' d='M0 18h50v2H4v-2zM10 14h8v2h-8zM28 13h12v2H28z'/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 100% auto no-repeat, linear-gradient(#3f78ee, #7fbcfb 60%); }
+[data-theme='jammy'] .words > img { width: 78%; }
+[data-theme='ignite'] .words { color: #fff; background: radial-gradient(circle at 100% 0, rgb(178 40 12 / 0.75), transparent 58%), radial-gradient(circle at 0 62%, rgb(196 116 34 / 0.5), transparent 46%), #0b0604; }
+[data-theme='ignite'] .words > img { width: 74%; mix-blend-mode: screen; }
+[data-theme='ignite'] h3 { color: #ffa032; }
+@media (orientation: portrait) {
+  .words > img { display: none; }
+  [data-theme='arc'] .words { background: linear-gradient(104deg, transparent 74%, #4fc3f7 74.2% 79%, transparent 79.2% 83%, #a5ecfb 83.2% 91%, transparent 91.2%), #1b33c4; }
+  [data-theme='arc'] .words p { max-width: 66%; }
+  [data-theme='elevate'] .words { background-image: none, linear-gradient(#dfe7f1 1px, transparent 1px), linear-gradient(90deg, #dfe7f1 1px, transparent 1px); }
+  [data-theme='jammy'] .words { background: #1c40c0; }
+  [data-theme='arena'] .words, [data-theme='hack'] .words { background-size: 34% auto, auto; }
+  [data-theme='hack'] .words p { max-width: 64%; }
+}
 
 /* ---------- background ---------- */
 .background { background: var(--paper); padding: 16svh var(--pad) 18svh; }
@@ -308,14 +335,16 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
   .who { grid-template-columns: 1fr; margin-bottom: 10svh; }
   .skills dl > div { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
   .sites > ul { grid-template-columns: 1fr; gap: 7svh; margin-top: 6svh; }
-  .adalyn, .brand .about { grid-template-columns: 1fr; }
-  .emblem { width: 62vw; }
+  .adalyn { grid-template-columns: 1fr; }
+  .brand .lead { max-width: none; padding-top: 38vw; }
+  .floral { width: 54vw; }
   .brand .event { grid-template-columns: 0.78fr 1fr; gap: 14px; margin-top: 8svh; }
   .brand .event > div { grid-column: 1 / -1; }
   .brand .event img, .brand .event img:nth-child(2) { width: 100%; height: 50vw; border-radius: 10px; }
   .roles li { grid-template-columns: 1fr; gap: 4px; }
   .facts { grid-template-columns: 1fr; gap: 28px; }
 }
+@media (max-width: 599px) { .pages { grid-template-columns: 1fr; } }
 @media (max-width: 799px) and (max-height: 720px) {
   .page { --figure: min(100vw, 50svh); }
   .build .caption:last-child > p { display: none; }
