@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, type CSSProperties } from 'react';
 import { hero, person } from '@/content';
+import { Pattern } from '@/components/Pattern';
 import { asset } from '@/lib/asset';
 import { lerp, range, smooth, windowed } from '@/lib/math';
 import { prefersReducedMotion, useStage, type StageInfo } from '@/lib/scroll';
@@ -133,7 +134,11 @@ export function BuildStage() {
                 <a key={item.id} data-flip href={`#${item.id}`}><Both en={item.en} ar={item.ar} /></a>
               ))}
             </nav>
-            <div className="el portrait" data-flip style={depth(1)}>
+            <div className="el pattern" data-flip style={depth(0.5)} aria-hidden="true">
+              <Pattern />
+              <span className="tag">Pattern.tsx</span>
+            </div>
+            <div className="el portrait" data-flip style={depth(1.3)}>
               <svg className="cross" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M0 0 100 100M100 0 0 100" vectorEffect="non-scaling-stroke" />
               </svg>

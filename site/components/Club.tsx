@@ -37,7 +37,7 @@ export function Club() {
   }, []);
 
   return (
-    <section className="stage club" id="club" ref={ref} style={{ height: '270svh' }}>
+    <section className="stage club" id="club" ref={ref} style={{ height: '290svh' }}>
       <div className="pin">
         <div className="lead">
           <h2>{club.title}</h2>
