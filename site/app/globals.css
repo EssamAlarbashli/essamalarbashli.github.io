@@ -190,6 +190,7 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
 .photo > * { flex: 1; min-width: 0; height: 100%; overflow: hidden; }
 .photo > div:not(:last-child) { flex: 1.75; }
 .photo img { transform-origin: 50% 0; }
+.photo .second img { object-position: 50% 0; transform: none; }
 .photo img, .photo video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
 
 /* ---------- background ---------- */
@@ -263,7 +264,7 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
   .photo { margin: -22px -22px 18px; }
   [data-wide] .photo { flex-direction: column; }
   [data-wide] .photo > div { flex: none; height: auto; aspect-ratio: 3 / 2; }
-  .photo video { flex: 1 1 0; height: 0; min-height: 0; object-position: 50% 60%; }
+  .photo video, [data-wide] .photo .second { flex: 1 1 0; aspect-ratio: auto; height: 0; min-height: 0; object-position: 50% 60%; }
   .who { grid-template-columns: 1fr; margin-bottom: 10svh; }
   .skills dl > div { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
   .sites > ul { grid-template-columns: 1fr; gap: 7svh; margin-top: 6svh; }
@@ -273,7 +274,7 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
 @media (max-width: 799px) and (max-height: 720px) {
   .page { --figure: min(100vw, 45svh); }
   .pattern { height: min(80vw, 43svh); }
-  .photo video { display: none; }
+  .photo video, .photo .second { display: none; }
   .build .caption:last-child > p { display: none; }
   .shot.phone:last-child { height: 74%; }
 }

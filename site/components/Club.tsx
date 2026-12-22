@@ -37,7 +37,7 @@ export function Club() {
   }, []);
 
   return (
-    <section className="stage club" id="club" ref={ref} style={{ height: '290svh' }}>
+    <section className="stage club" id="club" ref={ref} style={{ height: '310svh' }}>
       <div className="pin">
         <div className="lead">
           <h2>{club.title}</h2>
@@ -45,10 +45,11 @@ export function Club() {
         </div>
         <ul className="track">
           {club.cards.map((card) => (
-            <li key={card.title} data-wide={card.video ? '' : undefined}>
+            <li key={card.title} data-wide={card.video || card.second ? '' : undefined}>
               <div className="photo">
-                <div><img src={asset(card.image)} alt={card.alt} loading="lazy" /></div>
+                <div><img src={asset(card.image)} alt={card.alt} loading="lazy" style={{ objectPosition: card.focus }} /></div>
                 {card.video && <video src={asset(card.video)} poster={asset(card.poster!)} muted loop playsInline preload="none" aria-label="Short clip of talks at ARC’26" />}
+                {card.second && <div className="second"><img src={asset(card.second)} alt={card.secondAlt} loading="lazy" /></div>}
               </div>
               <h3>{card.title}</h3>
               <p>{card.body}</p>

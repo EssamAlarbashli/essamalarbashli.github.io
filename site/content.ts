@@ -95,12 +95,12 @@ export const club = {
   body: 'I’m Vice President of the NIT Computer Society in Algiers, about 200 members. Before that I led its development team.',
   cards: [
     { title: 'ARC’26', body: 'Media Manager for a two-day symposium on AI, robotics and cybersecurity. I ran the coverage and interviewed speakers.', image: '/img/arc26_01.webp', alt: 'Essam interviewing a speaker at ARC’26', video: '/img/arc26.mp4', poster: '/img/arc26-poster.webp' },
+    { title: 'Arena', body: 'Code, logic and reverse coding against the clock. I led the team behind the website.', image: '/img/arena.webp', focus: '50% 48%', alt: 'Essam helping a participant at a laptop during Arena', second: '/img/site-arena.webp', secondAlt: 'The Arena 26 website' },
     { title: 'NCS HACK 3.0', body: 'Event Manager for our three-day hackathon in June 2026: planning, budget, and fixing problems while teams built through the night.', image: '/img/ncshack.webp', alt: 'Essam with a teammate at NCS HACK' },
     { title: 'Elevate 2026', body: 'I hosted this two-day design competition on stage, after helping build its website.', image: '/img/elevate.webp', alt: 'Essam on stage presenting “What is Elevate?”' },
-    { title: 'Arena', body: 'Code, logic and reverse coding against the clock. I led the team behind the website.', image: '/img/arena.webp', alt: 'Essam helping a participant at a laptop during Arena' },
     { title: 'Jammy Jam', body: 'A seven-day game jam. I led the team behind its website.', image: '/img/jammy.webp', alt: 'Essam in front of the Jammy Jam banner' },
     { title: 'Ignite', body: 'Event Manager for the December 2025 ideathon, and one of its presenters.', image: '/img/ignite.webp', alt: 'Essam speaking at a microphone at the Ignite ideathon' },
-  ] as { title: string; body: string; image: string; alt: string; video?: string; poster?: string }[],
+  ] as { title: string; body: string; image: string; alt: string; focus?: string; video?: string; poster?: string; second?: string; secondAlt?: string }[],
 };
 
 export const background = {
