@@ -1,4 +1,5 @@
 import { Background } from '@/components/Background';
+import { Brand } from '@/components/Brand';
 import { BuildStage } from '@/components/BuildStage';
 import { Club } from '@/components/Club';
 import { Contact } from '@/components/Contact';
@@ -8,7 +9,7 @@ import { Sites } from '@/components/Sites';
 import { Skills } from '@/components/Skills';
 import { SiteNav } from '@/components/SiteNav';
 import { Triangle } from '@/components/Triangle';
-import { hiking, triangle } from '@/content';
+import { brand, hiking, triangle } from '@/content';
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
           {hiking.show && <HikingSeekers />}
         </div>
         <Sites />
+        {brand.show && <Brand />}
         <Club />
         <Background />
       </main>

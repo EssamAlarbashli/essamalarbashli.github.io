@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, type CSSProperties } from 'react';
 import { hero, person } from '@/content';
-import { Pattern } from '@/components/Pattern';
+import { Rings } from '@/components/Rings';
 import { asset } from '@/lib/asset';
 import { lerp, range, smooth, windowed } from '@/lib/math';
 import { prefersReducedMotion, useStage, type StageInfo } from '@/lib/scroll';
@@ -134,15 +134,12 @@ export function BuildStage() {
                 <a key={item.id} data-flip href={`#${item.id}`}><Both en={item.en} ar={item.ar} /></a>
               ))}
             </nav>
-            <div className="el pattern" data-flip style={depth(0.5)} aria-hidden="true">
-              <Pattern />
-              <span className="tag">Pattern.tsx</span>
-            </div>
+            <Rings style={depth(0.5)} />
             <div className="el portrait" data-flip style={depth(1.3)}>
               <svg className="cross" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M0 0 100 100M100 0 0 100" vectorEffect="non-scaling-stroke" />
               </svg>
-              <img src={asset('/img/essam.webp')} alt="Portrait of Essam Alarbashli" width={1200} height={1200} fetchPriority="high" />
+              <img src={asset('/img/essam.webp')} alt="Portrait of Essam Alarbashli" width={1720} height={1493} fetchPriority="high" />
               <span className="size" aria-hidden="true" />
               <span className="tag">Portrait.tsx</span>
             </div>

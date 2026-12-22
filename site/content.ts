@@ -90,6 +90,31 @@ export const sites = {
   ] as { title: string; body: string; part: string; stack: string; image: string; height: number; alt: string; url?: string; urlLabel?: string }[],
 };
 
+export const brand = {
+  show: true,
+  title: 'Brand design, drawn from the first line.',
+  name: 'ADALYN Wellness Clinic',
+  body: 'A brand design for a clinic in Algiers: the logo, a palette of ivory, olive, gold and sage, and two directions for the business card.',
+  emblemAlt: 'ADALYN emblem: one gold line that forms a sleeping face, a sprig of leaves and a medical staff',
+  cards: [
+    { image: '/img/adalyn-frame.webp', alt: 'ADALYN business card on ivory with a fine gold frame and sage leaves in two corners' },
+    { image: '/img/adalyn-lines.webp', alt: 'ADALYN business card on ivory with flowing gold lines crossing two corners' },
+  ],
+  colours: [
+    { name: 'Olive', hex: '#3f4032' },
+    { name: 'Gold', hex: '#b59966' },
+    { name: 'Sage', hex: '#8a8c6e' },
+  ],
+  event: {
+    name: 'Elevate 2026',
+    body: 'Branding for our club’s design competition. The canvas grid, the toolbars and the blue run through the announcements and the website.',
+    images: [
+      { image: '/img/elevate-post.webp', width: 550, height: 688, alt: 'Elevate announcement: “Registration are now open, 12-13 Feb” on a design canvas grid, with floating toolbars' },
+      { image: '/img/site-elevate.webp', width: 1280, height: 1450, alt: 'The Elevate website, using the same grid and blue' },
+    ],
+  },
+};
+
 export const club = {
   title: 'I also run the events.',
   body: 'I’m Vice President of the NIT Computer Society in Algiers, about 200 members. Before that I led its development team.',
