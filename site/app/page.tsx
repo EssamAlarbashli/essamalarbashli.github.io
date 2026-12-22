@@ -3,13 +3,14 @@ import { Brand } from '@/components/Brand';
 import { BuildStage } from '@/components/BuildStage';
 import { Club } from '@/components/Club';
 import { Contact } from '@/components/Contact';
+import { Game } from '@/components/Game';
 import { HikingSeekers } from '@/components/HikingSeekers';
 import { ScrollRoot } from '@/components/ScrollRoot';
 import { Sites } from '@/components/Sites';
 import { Skills } from '@/components/Skills';
 import { SiteNav } from '@/components/SiteNav';
 import { Triangle } from '@/components/Triangle';
-import { brand, hiking, triangle } from '@/content';
+import { brand, game, hiking, triangle } from '@/content';
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
         </div>
         <Sites />
         {brand.show && <Brand />}
+        {game.show && <Game />}
         <Club />
         <Background />
       </main>

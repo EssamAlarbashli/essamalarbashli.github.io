@@ -42,7 +42,8 @@ export const skills = {
   groups: [
     { title: 'Interface', items: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'React Native'] },
     { title: 'Server and data', items: ['Node.js', 'PostgreSQL', 'SQL', 'Zod', 'Supabase', 'Payload CMS'] },
-    { title: 'AI and languages', items: ['Python', 'Machine learning models', 'C'] },
+    { title: 'AI', items: ['Python', 'Machine learning models'] },
+    { title: 'Games and low level', items: ['Unity', 'C', 'Assembly'] },
     { title: 'Design and testing', items: ['Figma', 'UI/UX design', 'Arabic and English layouts', 'Playwright'] },
   ],
 };
@@ -113,6 +114,17 @@ export const brand = {
       { image: '/img/site-elevate.webp', width: 1280, height: 1450, alt: 'The Elevate website, using the same grid and blue' },
     ],
   },
+};
+
+export const game = {
+  show: true,
+  title: 'I’m making a horror game.',
+  body: 'A short first-person game in Unity, set in a university at night. Sound attracts the monster, and light gives you away. It’s still in development.',
+  rule: 'When the clock runs out, it finds you.',
+  team: 'I lead development in a team of four. Dhia works on code, levels and sound, Nihad on art direction, and Karim on 3D and lighting.',
+  stack: 'Unity 6, C#, Blender, Figma, with asset packs and AI tools',
+  dark: { image: '/img/game-lane.webp', alt: 'In the game: a hand holds a lighter in a dark hall with event banners' },
+  red: { image: '/img/game-red.webp', alt: 'In the game: the corridor turns red with nine seconds left on the clock' },
 };
 
 export const club = {
