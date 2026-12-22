@@ -1,0 +1,31 @@
+import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/alexandria';
+import './globals.css';
+
+const description =
+  'Full-stack developer and UI/UX designer in Algiers. Arabic and English websites with admin panels, designed in Figma and built with React and Next.js.';
+const url = 'https://nightraven20x.github.io/essam-portfolio/';
+
+export const metadata: Metadata = {
+  title: 'Essam Alarbashli',
+  description,
+  alternates: { canonical: url },
+  openGraph: {
+    type: 'website',
+    url,
+    title: 'Essam Alarbashli, full-stack developer and UI/UX designer',
+    description,
+    images: [{ url: `${url}img/share.jpg`, width: 1200, height: 630 }],
+  },
+  twitter: { card: 'summary_large_image' },
+};
+
+export const viewport: Viewport = { themeColor: '#ffb81f' };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>{children}</body>
+    </html>
+  );
+}

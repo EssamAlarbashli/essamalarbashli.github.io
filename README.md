@@ -1,16 +1,21 @@
-# My first portfolio website
+# Essam Alarbashli: portfolio
 
-A multi-page portfolio I built in April 2026 with plain HTML and CSS and a little JavaScript, without a framework.
-
-It is an early project. For my current work, see [my GitHub profile](https://github.com/NightRaven20x).
-
-## What's in it
-
-- Pages for projects, education, a blog, questions, feedback and contact
-- Layouts built with CSS Flexbox and Grid that adapt to tablets and phones
-- A mobile menu
-- A contact form that sends through Formspree
+The source of [nightraven20x.github.io/essam-portfolio](https://nightraven20x.github.io/essam-portfolio/), built with Next.js, React and TypeScript, with Lenis for smooth scrolling. There is no animation library: one frame loop in `site/lib/scroll.ts` drives every scene.
 
 ## Run it
 
-Download the repository and open `index.html` in a browser. There is nothing to install.
+```bash
+cd site
+npm install
+npm run dev            # http://localhost:3000
+npm run publish:pages  # builds the site into the repository root, ready to commit
+```
+
+## Where things are
+
+- `site/` is the source. Edit here.
+- Everything else in the root is the built site that GitHub Pages serves.
+- All text is in `site/content.ts`. Set `show: false` on a project there to take it off the site.
+- Each scene is one file in `site/components/`, with its scroll timing listed at the top.
+
+My first portfolio, from April 2026, is kept on the [`old-portfolio`](https://github.com/NightRaven20x/essam-portfolio/tree/old-portfolio) branch.
