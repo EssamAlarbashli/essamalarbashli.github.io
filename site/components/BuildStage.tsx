@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, type CSSProperties } from 'react';
 import { hero, person } from '@/content';
-import { Rings } from '@/components/Rings';
+import { Wall } from '@/components/Wall';
 import { asset } from '@/lib/asset';
 import { lerp, range, smooth, windowed } from '@/lib/math';
 import { prefersReducedMotion, useStage, type StageInfo } from '@/lib/scroll';
@@ -128,13 +128,13 @@ export function BuildStage() {
         <div className="camera">
           <div className="page">
             <div className="ground" style={depth(0)} />
+            <Wall style={depth(0.5)} />
             <div className="el name" data-flip style={depth(3)}>{person.name}<span className="tag">Nav.tsx</span></div>
             <nav className="el menu" style={depth(3)} aria-label="Main">
               {hero.nav.map((item) => (
                 <a key={item.id} data-flip href={`#${item.id}`}><Both en={item.en} ar={item.ar} /></a>
               ))}
             </nav>
-            <Rings style={depth(0.5)} />
             <div className="el portrait" data-flip style={depth(1.3)}>
               <svg className="cross" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M0 0 100 100M100 0 0 100" vectorEffect="non-scaling-stroke" />
