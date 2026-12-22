@@ -44,7 +44,7 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
 .build { --shrink: 0; --wire: 0; --open: 0; --lift: 0; background: var(--ink); color: #fff; }
 .build .pin { background: #2b2a27 radial-gradient(circle, rgb(255 255 255 / 0.13) 1.2px, transparent 1.6px) 0 0 / 28px 28px; }
 .camera { position: absolute; inset: 0; perspective: 2200px; }
-.page { --figure: min(100svh, 57vw); position: absolute; inset: 0; transform-style: preserve-3d; color: #fff; will-change: transform; }
+.page { --figure: min(100svh, 57vw); --over: 6vw; position: absolute; inset: 0; transform-style: preserve-3d; color: #fff; will-change: transform; }
 .page > * { transform: translate3d(var(--x, 0), 0, calc(var(--z) * var(--lift) * var(--gap, 64px))); }
 .ground { position: absolute; inset: 0; border-radius: calc(var(--shrink) * 26px); background: var(--black); }
 .el { position: absolute; }
@@ -69,9 +69,12 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
 .menu { right: var(--pad); top: 26px; display: flex; gap: clamp(16px, 2.4vw, 36px); font-weight: 550; font-size: 16px; }
 .menu a { text-decoration: none; line-height: 44px; transform: translate3d(var(--x, 0), 0, 0); }
 .menu a:hover { text-decoration: underline; text-underline-offset: 5px; }
-.portrait { right: 0; bottom: 0; width: var(--figure); aspect-ratio: 1720 / 1493; }
+/* The far shoulder runs --over past the edge of the page. */
+.portrait { right: 0; bottom: 0; width: calc(var(--figure) - var(--over)); height: calc(var(--figure) * 1493 / 1720); }
+.cut { position: absolute; inset: 0; overflow: hidden; border-radius: 0 0 calc(var(--shrink) * 26px) 0; transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1); }
+[data-turned] .cut { transform: scaleX(-1); }
 .wall { position: absolute; inset: 0; overflow: hidden; border-radius: calc(var(--shrink) * 26px); }
-.wall-side { position: absolute; overflow: hidden; inset: 0 0 0 auto; width: 68%; transform: translate3d(var(--x, 0), 0, 0); opacity: calc(1 - var(--wire) * 0.8); }
+.wall-side { position: absolute; overflow: hidden; mask-image: linear-gradient(90deg, transparent 1px, #000 4px, #000 calc(100% - 4px), transparent calc(100% - 1px)); inset: 0 0 0 auto; width: 68%; transform: translate3d(var(--x, 0), 0, 0); opacity: calc(1 - var(--wire) * 0.8); }
 .columns { position: absolute; inset: -34% -14% -34% 2%; display: flex; gap: 1.6vw; transform: rotate(-12deg); }
 .columns > div { flex: 1; display: grid; align-content: center; gap: 1.6vw; animation: drift 26s ease-in-out infinite alternate; }
 .columns > div:nth-child(2) { animation-direction: alternate-reverse; animation-duration: 32s; }
@@ -83,7 +86,7 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
   background: linear-gradient(180deg, rgb(13 12 10 / 0.85), transparent 17%), linear-gradient(90deg, #0d0c0a 4%, rgb(13 12 10 / 0.66) 28%, rgb(13 12 10 / 0.12) 60%);
 }
 .veil.flipped { transform: scaleX(-1); opacity: var(--ar, 0); }
-.portrait img { width: 100%; height: 100%; opacity: calc(1 - var(--wire) * 0.86); }
+.portrait img { width: var(--figure); height: 100%; max-width: none; opacity: calc(1 - var(--wire) * 0.86); }
 .cta::before { background: none; }
 .portrait::before { inset: 0; background: none; }
 .cross { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--pink); stroke-width: 2; opacity: var(--wire); }
@@ -243,7 +246,7 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
   .headline { top: 82px; width: calc(100vw - 2 * var(--pad)); font-size: min(11.4vw, 7.4svh); text-wrap: balance; }
   .sub { bottom: auto; top: calc(98px + 4.08 * min(11.4vw, 7.4svh)); width: calc(100vw - 2 * var(--pad)); font-size: 15.5px; }
   .cta { bottom: 20px; }
-  .page { --figure: min(100vw, 58svh); }
+  .page { --figure: min(108vw, 60svh); --over: 10vw; }
   .wall-side { width: 100%; top: 34svh; }
   .columns { inset: -10% -34% -10% -34%; gap: 12px; }
   .columns > div { gap: 12px; }
@@ -310,4 +313,4 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
   .build .caption:last-child > p { display: none; }
   .shot.phone:last-child { height: 74%; }
 }
-@media (prefers-reduced-motion: reduce) { .columns > div { animation: none; } .sitenav, .publish { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .columns > div { animation: none; } .sitenav, .publish, .cut { transition: none; } }

@@ -77,6 +77,8 @@ export function BuildStage() {
       el.style.setProperty('--x', `${dx * t}px`);
       el.style.setProperty('--ar', String(range(t, 0.45, 0.75)));
       el.style.setProperty('--en', String(1 - range(t, 0.25, 0.55)));
+      // Halfway across, the portrait turns to face the other way.
+      el.toggleAttribute('data-turned', t > 0.5);
     });
 
     stage.querySelectorAll<HTMLElement>('.caption').forEach((el, i) => {
@@ -139,7 +141,7 @@ export function BuildStage() {
               <svg className="cross" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M0 0 100 100M100 0 0 100" vectorEffect="non-scaling-stroke" />
               </svg>
-              <img src={asset('/img/essam.webp')} alt="Portrait of Essam Alarbashli" width={1720} height={1493} fetchPriority="high" />
+              <div className="cut"><img src={asset('/img/essam.webp')} alt="Portrait of Essam Alarbashli" width={1720} height={1493} fetchPriority="high" /></div>
               <span className="size" aria-hidden="true" />
               <span className="tag">Portrait.tsx</span>
             </div>
