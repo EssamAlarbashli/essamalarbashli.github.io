@@ -214,18 +214,28 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
 .game-words p { margin-top: 16px; max-width: 31em; }
 
 /* ---------- club ---------- */
+/* Every card is the same: the whole photo at one height, then the words. */
 .club, .club .pin { background: var(--paper); }
 .club .pin { display: flex; align-items: center; }
-.club .lead { flex: none; width: 36vw; padding: 0 3vw 0 var(--pad); }
-.lead p { margin-top: 20px; max-width: 32em; }
-.track { position: relative; display: flex; gap: clamp(18px, 2.4vw, 38px); padding-right: 12vw; will-change: transform; }
-.track li { flex: none; height: 90svh; border-radius: 22px; overflow: hidden; display: flex; gap: 4px; background: #fff; will-change: transform; }
-.track li > img { flex: none; height: 100%; width: auto; object-fit: cover; }
-.track .second { aspect-ratio: 0.62; object-position: 50% 0; }
-.words { width: clamp(250px, 21vw, 380px); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; }
-.words video { flex: 1; min-height: 0; width: calc(100% + 56px); margin: -28px -28px 24px; object-fit: cover; }
-.track h3 { font-size: clamp(30px, 2.9vw, 48px); line-height: 1; margin-bottom: 12px; }
-.track p { font-size: 16px; line-height: 1.5; }
+.club .lead { flex: none; width: clamp(290px, 38vw, 640px); padding: 0 4vw 0 var(--pad); }
+.club .lead p { margin-top: 20px; max-width: 32em; }
+.track { position: relative; display: flex; gap: clamp(36px, 6vw, 110px); padding-right: 10vw; will-change: transform; }
+.track li { flex: none; height: 80svh; border-radius: 22px; overflow: hidden; display: flex; background: #fff; will-change: transform; }
+.track li > img, .track li > video { flex: none; display: block; height: 100%; width: auto; object-fit: cover; }
+.words { width: clamp(240px, 23vw, 400px); display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 2.6vw, 44px); }
+.track h3 { font-size: clamp(28px, 2.9vw, 48px); line-height: 1.02; margin-bottom: 14px; }
+.track p { font-size: 16px; line-height: 1.55; }
+@media (orientation: portrait) {
+  .club .pin { flex-direction: column; align-items: stretch; justify-content: center; gap: 5svh; }
+  .club .lead { width: auto; padding: 0 var(--pad); }
+  .club .lead p { margin-top: 10px; font-size: 15px; }
+  .track { gap: 32px; padding-left: var(--pad); width: max-content; }
+  .track li { height: auto; flex-direction: column; }
+  .track li > img, .track li > video { height: 44svh; }
+  .words { width: 0; min-width: 100%; justify-content: flex-start; padding: 22px 22px 26px; }
+  .track p { font-size: 15px; max-width: 74vw; }
+}
+@media (orientation: portrait) and (max-height: 720px) { .club .lead p { display: none; } }
 
 /* ---------- background ---------- */
 .background { background: var(--paper); padding: 16svh var(--pad) 18svh; }
@@ -295,20 +305,6 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
   .shot.card { height: 100%; }
   .shot.phone:last-child { height: 84%; margin-bottom: 0; }
 
-  .club .pin { flex-direction: column; align-items: stretch; justify-content: center; gap: 28px; }
-  .club .lead { width: auto; padding: 0 var(--pad); }
-  .track { padding-left: var(--pad); width: max-content; }
-  .club .pin { gap: 18px; }
-  .club .lead p { margin-top: 10px; font-size: 15px; }
-  .track li { height: auto; flex-direction: column; gap: 0; max-width: 86vw; }
-  .track li > img { height: 52svh; max-width: 86vw; }
-  .track .second { display: none; }
-  /* The interview photo is wide, so it keeps its shape and the clip fills the space below. */
-  .track li:first-child > img { height: calc(86vw / 1.5); }
-  .track li:first-child .words { width: 86vw; padding-top: 0; }
-  .track li:first-child video { display: block; flex: none; width: 86vw; height: calc(52svh - 86vw / 1.5); margin: 4px -20px 18px; }
-  .words { width: 0; min-width: 100%; justify-content: flex-start; padding: 18px 20px 20px; }
-  .track p { font-size: 15px; }
   .who { grid-template-columns: 1fr; margin-bottom: 10svh; }
   .skills dl > div { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
   .sites > ul { grid-template-columns: 1fr; gap: 7svh; margin-top: 6svh; }
@@ -322,7 +318,6 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
 }
 @media (max-width: 799px) and (max-height: 720px) {
   .page { --figure: min(100vw, 50svh); }
-  .club .lead p { display: none; }
   .build .caption:last-child > p { display: none; }
   .shot.phone:last-child { height: 74%; }
 }
