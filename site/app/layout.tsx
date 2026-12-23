@@ -15,7 +15,8 @@ export const metadata: Metadata = {
     url,
     title: 'Essam Alarbashli, full-stack developer and UI/UX designer',
     description,
-    images: [{ url: `${url}img/share.jpg`, width: 1200, height: 630 }],
+    // Chat apps remember a picture by its address, so give a new picture a new name.
+    images: [{ url: `${url}img/pool-preview.jpg`, width: 1200, height: 630, alt: 'A swimming pool from above, with Essam’s projects floating in it' }],
   },
   twitter: { card: 'summary_large_image' },
 };

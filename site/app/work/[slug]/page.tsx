@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: project.line,
     alternates: { canonical: url },
-    openGraph: { type: 'article', url, title, description: project.line, images: ['https://nightraven20x.github.io/essam-portfolio/img/share.jpg'] },
+    openGraph: { type: 'article', url, title, description: project.line, images: ['https://nightraven20x.github.io/essam-portfolio/img/pool-preview.jpg'] },
   };
 }
 
