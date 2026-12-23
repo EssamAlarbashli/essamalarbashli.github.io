@@ -191,7 +191,7 @@ function About() {
       </section>
       <section id="tools">
         <Rise className="words"><h2>{skills.title}</h2></Rise>
-        <Rise><ul className="tools">{skills.items.map((s) => <li key={s}>{s}</li>)}</ul></Rise>
+        <Rise><dl className="tools">{skills.groups.map((g) => <div key={g.name}><dt>{g.name}</dt><dd><ul>{g.items.map((s) => <li key={s}><span>{s}</span></li>)}</ul></dd></div>)}</dl></Rise>
         <p className="small made">{skills.note}</p>
       </section>
       <section id="events">

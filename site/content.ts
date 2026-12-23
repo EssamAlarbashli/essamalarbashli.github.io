@@ -54,9 +54,12 @@ export const about = {
 
 export const skills = {
   title: 'What I work with',
-  items: [
-    'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'React Native', 'Node.js', 'PostgreSQL', 'SQL', 'Zod', 'Supabase', 'Payload CMS',
-    'Python', 'Machine learning models', 'Unity', 'C', 'Assembly', 'Figma', 'UI/UX design', 'Arabic and English layouts', 'Playwright',
+  // Most important first: each group is set smaller than the one before it.
+  groups: [
+    { name: 'Websites', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'] },
+    { name: 'Design', items: ['Figma', 'UI/UX design', 'Arabic and English layouts'] },
+    { name: 'Data and servers', items: ['Node.js', 'PostgreSQL', 'Supabase'] },
+    { name: 'I’ve also used', items: ['React Native', 'Unity', 'Python', 'Machine learning models', 'C', 'Assembly'] },
   ],
   note: 'I use AI tools to support my work. In progress: ClothTech, an AI wardrobe app in React Native.',
 };

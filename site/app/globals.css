@@ -143,8 +143,24 @@ dd { font-weight: 500; }
 
 .me { padding-top: clamp(20px, 6vh, 60px) !important; display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px clamp(28px, 6cqw, 80px); align-items: center; }
 .me p { margin-top: 20px; }
-.tools { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; max-width: 960px; }
-.tools li { padding: 9px 18px; border-radius: 99px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); font-weight: 500; }
+.tools { max-width: 1040px; }
+.tools > div { display: grid; grid-template-columns: 150px 1fr; gap: 14px 24px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); }
+.tools dt { font-weight: 600; }
+.tools ul { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; }
+.tools li { position: relative; overflow: hidden; isolation: isolate; padding: 0.5em 1.05em; border-radius: 99px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); font-weight: 500; font-size: 19px; line-height: 1.4; cursor: default; transition: color 0.35s ease; }
+.tools > div:first-child li { font-size: clamp(21px, 1.75vw, 27px); font-weight: 600; }
+.tools > div:last-child li { font-size: var(--t-body); }
+/* Point at one and it fills with pool water, then floats. */
+.tools li::before { content: ''; position: absolute; z-index: -1; inset: -14px 0 0; background: #1b45d8 url('./water-night.webp') 0 0 / 300px; transform: translateY(102%); transition: transform 0.5s var(--slide);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14'%3E%3Cpath d='M0 8C10 0 20 0 30 8S50 16 60 8V14H0Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--wave) 0 0 / 60px 14px repeat-x, linear-gradient(#000 0 0) 0 13px / 100% 100% no-repeat; mask: var(--wave) 0 0 / 60px 14px repeat-x, linear-gradient(#000 0 0) 0 13px / 100% 100% no-repeat; }
+.tools li:hover { color: #fff; animation: buoy 2.4s ease-in-out infinite; }
+.tools li:hover::before { transform: none; transition: transform 1s cubic-bezier(0.35, 0.3, 0.3, 1); animation: lap 1.1s linear infinite, stream 9s linear infinite; }
+@keyframes buoy { 25% { translate: 0 -5px; rotate: -1.2deg; } 75% { translate: 0 3px; rotate: 1.2deg; } }
+@keyframes lap { to { -webkit-mask-position: 60px 0, 0 13px; mask-position: 60px 0, 0 13px; } }
+@keyframes stream { to { background-position: 300px 300px; } }
+@media (max-width: 760px) { .tools > div { grid-template-columns: 1fr; padding: 22px 0; } .tools ul { gap: 10px; } .tools li { font-size: var(--t-body); } }
+@media (prefers-reduced-motion: reduce) { .tools li:hover, .tools li:hover::before { animation: none; } }
 .page > .journey { margin-top: 0; }
 .journey .stage { grid-template-columns: 1fr 1.7fr; gap: clamp(20px, 4cqw, 60px); align-items: center; justify-items: stretch; overflow: clip; margin: 0 calc(var(--gut) * -0.5); padding: 0 calc(var(--gut) * 0.5); }
 .journey ol { list-style: none; }
