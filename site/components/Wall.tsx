@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { asset } from '@/lib/asset';
 
-/** The work itself, behind the portrait: three tilted columns that drift up and down. */
+/** The work itself, beside the headline: three tilted columns that drift up and down. */
 const COLUMNS = [
   ['arena', 'hiking', 'elevate', 'triangle', 'ignite'],
   ['triangle-ar', 'arena', 'ignite', 'jammy', 'hiking'],

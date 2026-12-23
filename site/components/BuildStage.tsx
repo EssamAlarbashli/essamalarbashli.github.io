@@ -3,7 +3,6 @@
 import { useCallback, useRef, type CSSProperties } from 'react';
 import { hero, person } from '@/content';
 import { Wall } from '@/components/Wall';
-import { asset } from '@/lib/asset';
 import { lerp, range, smooth, windowed } from '@/lib/math';
 import { prefersReducedMotion, useStage, type StageInfo } from '@/lib/scroll';
 
@@ -77,8 +76,6 @@ export function BuildStage() {
       el.style.setProperty('--x', `${dx * t}px`);
       el.style.setProperty('--ar', String(range(t, 0.45, 0.75)));
       el.style.setProperty('--en', String(1 - range(t, 0.25, 0.55)));
-      // Halfway across, the portrait turns to face the other way.
-      el.toggleAttribute('data-turned', t > 0.5);
     });
 
     stage.querySelectorAll<HTMLElement>('.caption').forEach((el, i) => {
@@ -137,13 +134,12 @@ export function BuildStage() {
                 <a key={item.id} data-flip href={`#${item.id}`}><Both en={item.en} ar={item.ar} /></a>
               ))}
             </nav>
-            <div className="el portrait" data-flip style={depth(1.3)}>
-              <svg className="cross" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <div className="el work" data-flip style={depth(0.6)} aria-hidden="true">
+              <svg className="cross" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <path d="M0 0 100 100M100 0 0 100" vectorEffect="non-scaling-stroke" />
               </svg>
-              <div className="cut"><img src={asset('/img/essam.webp')} alt="Portrait of Essam Alarbashli" width={1720} height={1493} fetchPriority="high" /></div>
-              <span className="size" aria-hidden="true" />
-              <span className="tag">Portrait.tsx</span>
+              <span className="size" />
+              <span className="tag">Work.tsx</span>
             </div>
             <h1 className="el headline" data-flip style={depth(2.4)}>
               <Both {...hero.headline} live />
