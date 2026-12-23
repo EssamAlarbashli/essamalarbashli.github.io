@@ -22,6 +22,7 @@ export function startScroll() {
   const loop = (time: number) => {
     lenis?.raf(time);
     frames.forEach((fn) => fn(time));
+    document.documentElement.dataset.ready = '';
     raf = requestAnimationFrame(loop);
   };
   raf = requestAnimationFrame(loop);

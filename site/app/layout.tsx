@@ -3,7 +3,7 @@ import '@fontsource-variable/alexandria';
 import './globals.css';
 
 const description =
-  'Full-stack developer and UI/UX designer in Algiers. Arabic and English websites with admin panels, designed in Figma and built with React and Next.js.';
+  'Full-stack developer and UI/UX designer in Algiers. Websites with admin panels, designed in Figma and built with React and Next.js, in English and Arabic.';
 const url = 'https://nightraven20x.github.io/essam-portfolio/';
 
 export const metadata: Metadata = {

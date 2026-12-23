@@ -37,7 +37,7 @@ export function Brand() {
       <div className="panel-screen" data-panel>
       <div className="lead">
         <p className="label">{brand.label}</p>
-        <h2>{brand.title}</h2>
+        <h1>{brand.title}</h1>
       </div>
       <div className="adalyn">
         <img className="card" src={asset(brand.card.image)} alt={brand.card.alt} width={1003} height={648} loading="lazy" />

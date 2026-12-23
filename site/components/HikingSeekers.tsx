@@ -111,7 +111,7 @@ export function HikingSeekers() {
 
         <div className="captions">
           {hiking.steps.map((step, i) => {
-            const Title = i === 0 ? 'h2' : 'h3';
+            const Title = i === 0 ? 'h1' : 'h3';
             return (
               <div className="caption" key={step.title}>
                 {i === 0 && <p className="label">{hiking.label}</p>}

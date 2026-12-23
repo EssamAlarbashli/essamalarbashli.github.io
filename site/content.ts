@@ -1,7 +1,7 @@
 /**
  * Every word on the site lives here.
  *
- * To take a project off the site, set its `show` to false.
+ * To take a project off the site, remove its card from `work.projects`.
  */
 export const person = {
   name: 'Essam Alarbashli',
@@ -11,22 +11,18 @@ export const person = {
 };
 
 export const hero = {
-  headline: { en: 'I design and build websites that read both ways.', ar: 'أصمّم وأبني مواقع تُقرأ من الاتجاهين.' },
-  sub: {
-    en: 'Full-stack developer and UI/UX designer in Algiers. Arabic and English sites, with admin panels your team can run.',
-    ar: 'مطوّر ويب ومصمّم واجهات في الجزائر العاصمة. مواقع بالعربية والإنجليزية، مع لوحة تحكّم يديرها فريقك.',
-  },
-  cta: { en: 'See the work', ar: 'شاهد الأعمال' },
+  headline: 'I design and build websites your team can run.',
+  sub: 'Full-stack developer and UI/UX designer in Algiers. I work in English and Arabic.',
+  cta: 'See the work',
   nav: [
-    { id: 'about', en: 'About', ar: 'عني' },
-    { id: 'work', en: 'Work', ar: 'الأعمال' },
-    { id: 'club', en: 'Club', ar: 'النادي' },
-    { id: 'contact', en: 'Contact', ar: 'تواصل' },
+    { id: 'about', label: 'About' },
+    { id: 'work', label: 'Work' },
+    { id: 'club', label: 'Club' },
+    { id: 'contact', label: 'Contact' },
   ],
   steps: [
     { title: 'First, the design.', body: 'Every screen starts in Figma, with spacing, type and states worked out before any code.' },
     { title: 'Then, the build.', body: 'The design becomes components in React, Next.js and TypeScript, with a database behind them.' },
-    { title: 'In both directions.', body: 'Arabic reads from the right, so the whole layout changes sides. The type, the buttons and the arrows go with it.' },
     { title: 'Then it’s yours.', body: 'Your team writes a draft in the admin panel and publishes it. The page changes.' },
   ],
   draft: 'Your team can change this line.',
@@ -49,8 +45,24 @@ export const skills = {
   ],
 };
 
+/** The cards on the home page, in order. Each one opens its own page at /work/<slug>/. */
+export const work = {
+  title: 'My work',
+  body: 'Five projects. Pick one to see how it came together.',
+  open: 'View project',
+  next: 'Next project',
+  all: 'All projects',
+  projects: [
+    { slug: 'triangle-events', title: 'Triangle Events', line: 'A website and staff portal for a Saudi events company.', image: '/img/tri-home.webp', width: 1630, height: 814, alt: 'Triangle Events home page' },
+    { slug: 'hiking-seekers', title: 'Hiking Seekers', line: 'A trip booking site for guided day hikes from Algiers.', image: '/img/hs-home.webp', width: 1630, height: 813, alt: 'Hiking Seekers home page' },
+    { slug: 'club-websites', title: 'Club websites', line: 'Four event sites, built with my club team.', image: '/img/site-jammy.webp', width: 1280, height: 2700, alt: 'Jammy Jam website in a retro pixel game style' },
+    { slug: 'brand-design', title: 'Brand design', line: 'A wellness clinic and a design competition.', image: '/img/adalyn-card.webp', width: 1003, height: 648, alt: 'ADALYN business card with blue watercolor flowers' },
+    { slug: 'horror-game', title: 'Horror game', line: 'A first-person game in Unity, still in development.', image: '/img/game-lane.webp', width: 1536, height: 864, alt: 'A hand holds a lighter in a dark hall' },
+  ],
+};
+export type Project = (typeof work.projects)[number];
+
 export const triangle = {
-  show: true,
   label: 'My work: website',
   title: 'Triangle Events',
   summary: 'I designed and built this website for a Saudi events company. It’s in Arabic and English, with a private portal for the staff.',
@@ -66,7 +78,6 @@ export const triangle = {
 };
 
 export const hiking = {
-  show: true,
   label: 'My work: website',
   title: 'Hiking Seekers',
   url: 'https://hiking-seekers-web.vercel.app',
@@ -96,7 +107,6 @@ export const sites = {
 };
 
 export const brand = {
-  show: true,
   label: 'My work: brand design',
   title: 'Brand design, down to the rules.',
   name: 'ADALYN Wellness Clinic',
@@ -127,7 +137,6 @@ export const brand = {
 };
 
 export const game = {
-  show: true,
   label: 'My work: game',
   title: 'I’m making a horror game.',
   body: 'A short first-person game in Unity, set in a university at night. Sound attracts the monster, and light gives you away. It’s still in development.',

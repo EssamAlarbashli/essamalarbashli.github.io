@@ -30,7 +30,7 @@ export function Game() {
         <div className="game-words">
           <div>
             <p className="label">{game.label}</p>
-            <h2>{game.title}</h2>
+            <h1>{game.title}</h1>
             <p>{game.body}</p>
           </div>
           <div>

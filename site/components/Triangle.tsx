@@ -76,7 +76,7 @@ export function Triangle() {
 
         <div className="opening">
           <p className="label">{triangle.label}</p>
-          <h2>{triangle.title}</h2>
+          <h1>{triangle.title}</h1>
           <p>{triangle.summary}</p>
           <a className="link visit" href={triangle.url} target="_blank" rel="noreferrer">{triangle.urlLabel}</a>
         </div>

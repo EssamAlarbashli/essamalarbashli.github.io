@@ -34,10 +34,10 @@ ul { list-style: none; }
 :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 4px; border-radius: 4px; }
 h1, h2, h3 { font-weight: var(--semi); line-height: 1.08; letter-spacing: -0.04em; text-wrap: balance; }
 h1, h2 { font-weight: var(--bold); }
-h2 { font-size: var(--t-title); }
+h1, h2 { font-size: var(--t-title); }
 h3 { font-size: var(--t-sub); }
 .label { font-weight: var(--semi); font-size: var(--t-body); line-height: 1.4; margin-bottom: 14px; }
-.lead > p:not(.label), .triangle .opening > p:not(.label), .hiking .caption:first-child > p:not(.label), .game h2 + p, .ask p:not(.links), .sub { font-size: var(--t-lead); font-weight: var(--light); line-height: 1.55; }
+.lead > p:not(.label), .triangle .opening > p:not(.label), .hiking .caption:first-child > p:not(.label), .game h1 + p, .ask p:not(.links), .sub { font-size: var(--t-lead); font-weight: var(--light); line-height: 1.55; }
 .note { font-size: var(--t-note); line-height: 1.5; opacity: 0.75; }
 .link { display: inline-flex; align-items: center; min-height: 44px; font-weight: var(--semi); text-underline-offset: 5px; text-decoration-thickness: 2px; }
 /* Links to a finished website: one color, used for nothing else. */
@@ -50,9 +50,12 @@ h3 { font-size: var(--t-sub); }
 .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .caption { will-change: transform, opacity; }
 
+/* Until the scroll loop has placed everything, show only what a scene opens with. */
+html:not([data-ready]) :is(.build .caption, .triangle .caption, .hiking .caption:not(:first-child), .game-words > div:not(:first-child), .triangle .site, .triangle .admin, .shot:not(:first-child), .stripes, .walker, .alarm) { visibility: hidden; opacity: 0; }
+
 /* ---------- site menu ---------- */
 /* No bar of its own: it takes the color of the section under it and fades out below the words. */
-@property --bar { syntax: '<color>'; inherits: false; initial-value: #17150f; }
+@property --bar { syntax: '<color>'; inherits: false; initial-value: transparent; }
 .sitenav {
   position: fixed; z-index: 50; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center;
   padding: 8px var(--pad) 20px; color: #fff; font-weight: var(--semi); background: linear-gradient(var(--bar) 62%, transparent); pointer-events: none;
@@ -75,7 +78,7 @@ h3 { font-size: var(--t-sub); }
 .build .pin { background: #2b2a27 radial-gradient(circle, rgb(255 255 255 / 0.13) 1.2px, transparent 1.6px) 0 0 / 28px 28px; }
 .camera { position: absolute; inset: 0; perspective: 2200px; }
 .page { position: absolute; inset: 0; transform-style: preserve-3d; color: #fff; will-change: transform; }
-.page > * { transform: translate3d(var(--x, 0), 0, calc(var(--z) * var(--lift) * var(--gap, 64px))); }
+.page > * { transform: translate3d(0, 0, calc(var(--z) * var(--lift) * var(--gap, 64px))); }
 .ground { position: absolute; inset: 0; border-radius: calc(var(--shrink) * 26px); background: var(--black); }
 .el { position: absolute; }
 .el::before {
@@ -89,31 +92,25 @@ h3 { font-size: var(--t-sub); }
 }
 .size { left: -10px; top: calc(100% + 10px); opacity: var(--wire); }
 .tag { left: -10px; bottom: calc(100% + 10px); opacity: var(--open); }
-.both { display: grid; }
-.both > * { grid-area: 1 / 1; }
-.both .en { opacity: var(--en, 1); }
-.both .ar { opacity: var(--ar, 0); letter-spacing: 0; }
 
 .name { left: var(--pad); top: 26px; font-weight: var(--semi); font-size: 18px; letter-spacing: -0.02em; line-height: 44px; }
 .menu { right: var(--pad); top: 26px; display: flex; gap: clamp(16px, 2.4vw, 36px); font-weight: var(--semi); font-size: 16px; }
-.menu a { text-decoration: none; line-height: 44px; transform: translate3d(var(--x, 0), 0, 0); }
+.menu a { text-decoration: none; line-height: 44px; }
 .menu a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .wall { position: absolute; inset: 0; overflow: hidden; border-radius: calc(var(--shrink) * 26px); }
-.wall-side { position: absolute; overflow: hidden; mask-image: linear-gradient(90deg, transparent 1px, #000 4px, #000 calc(100% - 4px), transparent calc(100% - 1px)); inset: 0 0 0 auto; width: 68%; transform: translate3d(var(--x, 0), 0, 0); opacity: calc(1 - var(--wire) * 0.8); }
+.wall-side { position: absolute; overflow: hidden; mask-image: linear-gradient(90deg, transparent 1px, #000 4px, #000 calc(100% - 4px), transparent calc(100% - 1px)); inset: 0 0 0 auto; width: 68%; opacity: calc(1 - var(--wire) * 0.8); }
 .columns { position: absolute; inset: -34% -14% -34% 2%; display: flex; gap: 1.6vw; transform: rotate(-12deg); }
 .columns > div { flex: 1; display: grid; align-content: center; gap: 1.6vw; animation: drift 26s ease-in-out infinite alternate; }
 .columns > div:nth-child(2) { animation-direction: alternate-reverse; animation-duration: 32s; }
 .columns img { width: 100%; height: auto; border-radius: 0.8vw; }
 @keyframes drift { from { transform: translate3d(0, -7%, 0); } to { transform: translate3d(0, 7%, 0); } }
-/* Dark towards the words. The second one takes over when the page changes sides. */
+/* Dark towards the words. */
 .veil {
-  position: absolute; inset: -1px; opacity: calc(1 - var(--ar, 0));
+  position: absolute; inset: -1px;
   background: linear-gradient(180deg, rgb(13 12 10 / 0.85), transparent 17%), linear-gradient(90deg, #0d0c0a 4%, rgb(13 12 10 / 0.66) 28%, rgb(13 12 10 / 0.12) 60%);
 }
-.veil.flipped { transform: scaleX(-1); opacity: var(--ar, 0); }
 .cta::before { background: none; }
 .headline { left: var(--pad); top: 17svh; width: 52vw; font-size: var(--t-display); text-wrap: wrap; }
-.headline .ar { font-size: 0.86em; line-height: 1.6; font-weight: var(--bold); margin-top: -0.18em; }
 .sub { left: var(--pad); bottom: calc(10svh + 84px); width: min(31vw, 470px); }
 .cta { left: var(--pad); bottom: 8svh; background: var(--cobalt); color: #fff; text-decoration: none; font-weight: var(--semi); padding: 15px 30px; border-radius: 999px; min-width: 176px; text-align: center; }
 .cta:hover { background: #fff; color: var(--ink); }
@@ -132,6 +129,42 @@ h3 { font-size: var(--t-sub); }
 [data-published] .publish { background: var(--cobalt); transform: scale(0.97); }
 [data-published] .state { background: var(--pink); }
 [data-published] .field i { opacity: 0; }
+
+/* ---------- picking a project ---------- */
+.work { background: var(--paper); padding-inline: var(--pad); }
+.work .lead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; margin-bottom: 4svh; }
+.cards { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(14px, 1.8vw, 28px); max-height: 760px; }
+.project-card { position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; border-radius: 26px; color: #fff; text-decoration: none; background: var(--ink); }
+.project-words { flex: none; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 2.2vw, 36px) clamp(20px, 2.2vw, 36px) clamp(18px, 2vw, 30px); }
+.project-words p { margin: 10px 0 18px; }
+.open { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 22px; margin-top: auto; border-radius: 99px; font-weight: var(--semi); background: #fff; color: var(--ink); }
+.open::after { content: '→'; transition: transform 0.25s ease-out; }
+.project-shot { position: relative; flex: 1; min-height: 0; margin-left: clamp(20px, 2.2vw, 36px); overflow: hidden; border-radius: 14px 0 0 0; }
+.project-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.project-card:hover img, .project-card:focus-visible img { transform: scale(1.04); }
+.project-card:hover .open::after, .project-card:focus-visible .open::after { transform: translateX(5px); }
+[data-project='triangle-events'] { background: linear-gradient(118deg, transparent 62%, #5a1f63 62% 70%, transparent 70% 76%, #3a2a86 76% 84%, transparent 84% 90%, #1d4a86 90%) var(--aubergine); }
+[data-project='hiking-seekers'] { color: #1b2a16; background: linear-gradient(#e9efdf, #a9c3b0 60%, #35614d); }
+[data-project='brand-design'] { color: #2e3f55; background: #ecdfd0; }
+[data-project='horror-game'] { background: #000; }
+[data-project='hiking-seekers'] .open, [data-project='brand-design'] .open { background: var(--ink); color: #fff; }
+/* The game's picture has no edges, so it fades into the card. */
+[data-project='horror-game'] .project-shot { margin-left: 0; border-radius: 0; mask-image: linear-gradient(transparent, #000 30%); }
+[data-project='horror-game'] img { object-position: 88% 50%; filter: brightness(1.5); }
+/* The business card is shown whole, over the clinic's colors in their real proportions. */
+[data-project='brand-design'] .project-shot { margin: 0 clamp(20px, 2.2vw, 36px); border-radius: 0; }
+[data-project='brand-design'] img { object-fit: contain; object-position: 50% 0; }
+[data-project='brand-design']::after { content: ''; flex: none; height: 17%; min-height: 64px; margin-top: 18px; background: linear-gradient(90deg, #e3e9f3 37.5%, #2e3f55 37.5% 70%, #5d7e9c 70% 92.5%, #b58e4c 92.5%); }
+.next.panel-screen { padding-inline: var(--pad); }
+.next-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3svh; }
+
+/* Opening a project grows its card into the project's first screen. Browsers without this just open the page. */
+@view-transition { navigation: auto; }
+.project > :first-child .pin, .project > :first-child .panel-screen:first-of-type { view-transition-name: var(--project); }
+.sitenav { view-transition-name: menu; }
+::view-transition-group(*) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1); }
+::view-transition-old(*), ::view-transition-new(*) { height: 100%; object-fit: cover; object-position: 0 0; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
 /* ---------- Triangle Events ---------- */
 .triangle, .triangle .pin { background: var(--aubergine); color: #fff; }
@@ -239,7 +272,7 @@ h3 { font-size: var(--t-sub); }
 .game-words > div { grid-area: 1 / 1; }
 .game-words h3 { max-width: 15em; }
 .game-words p { margin-top: 16px; max-width: 31em; }
-.game-words h2 + p { font-weight: var(--light); }
+.game-words h1 + p { font-weight: var(--light); }
 
 /* ---------- club ---------- */
 /* Every card is the same: the whole photo at one height, then the words. */
@@ -331,9 +364,7 @@ h3 { font-size: var(--t-sub); }
   .columns { inset: -10% -34% -10% -34%; gap: 12px; }
   .columns > div { gap: 12px; }
   .columns img { border-radius: 7px; }
-  .veil, .veil.flipped { opacity: 1; background: linear-gradient(180deg, #0d0c0a 2%, rgb(13 12 10 / 0.8) 22%, rgb(13 12 10 / 0.2) 52%, rgb(13 12 10 / 0.35)); }
-  .veil.flipped { display: none; }
-  .wall-side { mask-image: linear-gradient(transparent, #000 14%); }
+  .veil,     .wall-side { mask-image: linear-gradient(transparent, #000 14%); }
   .page { --gap: 34px; }
   .size, .tag { font-size: 24px; }
   .size { display: none; }
@@ -355,6 +386,9 @@ h3 { font-size: var(--t-sub); }
   .triangle .opening > * { max-width: none; }
   .triangle .captions { bottom: 4svh; }
   .triangle .caption { grid-template-columns: 1fr; gap: 10px; }
+
+  .cards { grid-auto-flow: row; max-height: none; }
+  .project-shot { flex: none; aspect-ratio: 16 / 10; }
 
   .hiking .captions { width: auto; right: var(--pad); top: max(11svh, 78px); }
   .hiking .caption p { margin-top: 10px; }

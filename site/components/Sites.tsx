@@ -41,7 +41,7 @@ export function Sites() {
       <div className="panel-screen" data-panel key={i}>
       {i === 0 && <div className="lead">
         <p className="label">{sites.label}</p>
-        <h2>{sites.title}</h2>
+        <h1>{sites.title}</h1>
         <p>{sites.body}</p>
       </div>}
       <ul>

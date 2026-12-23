@@ -11,7 +11,7 @@ const COLUMNS = [
 export function Wall({ style }: { style: CSSProperties }) {
   return (
     <div className="wall" style={style} aria-hidden="true">
-      <div className="wall-side" data-flip>
+      <div className="wall-side">
         <div className="columns">
           {COLUMNS.map((column, i) => (
             <div key={i}>
@@ -19,7 +19,7 @@ export function Wall({ style }: { style: CSSProperties }) {
             </div>
           ))}
         </div>
-        <i className="veil" /><i className="veil flipped" />
+        <i className="veil" />
       </div>
     </div>
   );
