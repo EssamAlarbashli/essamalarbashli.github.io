@@ -15,11 +15,11 @@ if (!existsSync(join(root, '.nojekyll'))) throw new Error(`${root} is not the pu
 execSync('npm run build', { cwd: site, stdio: 'inherit' });
 
 // Old build files have new names each time, so clear them first.
-for (const name of ['_next', 'img']) rmSync(join(root, name), { recursive: true, force: true });
+for (const name of ['_next', 'img', 'work']) rmSync(join(root, name), { recursive: true, force: true });
 for (const name of readdirSync(out)) {
-  // The .txt files and _not-found only serve client-side navigation, which one page does not need.
-  if (name.endsWith('.txt') || name.startsWith('_not-found')) continue;
-  cpSync(join(out, name), join(root, name), { recursive: true });
+  if (name === '404' || name.startsWith('_not-found')) continue;
+  // The .txt files only serve client-side navigation, which this site does not use.
+  cpSync(join(out, name), join(root, name), { recursive: true, filter: (from) => !from.endsWith('.txt') });
 }
 writeFileSync(join(root, '.nojekyll'), '');
 console.log('Ready to commit.');

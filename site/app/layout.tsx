@@ -20,11 +20,15 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
-export const viewport: Viewport = { themeColor: '#f3f3ef' };
+export const viewport: Viewport = { themeColor: '#16131e' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="night" suppressHydrationWarning>
+      <head>
+        {/* Runs before the first paint, so the chosen theme never flashes. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='day'?'day':'night'}catch(e){}" }} />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -1,6 +1,6 @@
 # Essam Alarbashli: portfolio
 
-The source of [nightraven20x.github.io/essam-portfolio](https://nightraven20x.github.io/essam-portfolio/), built with Next.js, React and TypeScript, with Lenis for smooth scrolling. There is no animation library: one frame loop in `site/lib/scroll.ts` drives every scene.
+The source of [nightraven20x.github.io/essam-portfolio](https://nightraven20x.github.io/essam-portfolio/): a pool seen from above, where everything that floats opens a project. Built with Next.js, React, TypeScript and three.js.
 
 ## Run it
 
@@ -15,7 +15,13 @@ npm run publish:pages  # builds the site into the repository root, ready to comm
 
 - `site/` is the source. Edit here.
 - Everything else in the root is the built site that GitHub Pages serves.
-- All text is in `site/content.ts`. The cards on the home page come from `work.projects` there, and each one has its own page at `work/<slug>/`. Remove a card to take its project off the site.
-- Each scene is one file in `site/components/`, with its scroll timing listed at the top.
+- All text is in `site/content.ts`.
+- The pool is in `site/lib/pool/`: `pool.ts` runs the water and the floating, `shaders.ts` draws the water, `toys.ts` builds the objects, and `layout.ts` decides where they go.
+- Each project page is a component in `site/components/rooms.tsx`, made of the pieces in `parts.tsx`.
 
-My first portfolio, from April 2026, is kept on the [`old-portfolio`](https://github.com/NightRaven20x/essam-portfolio/tree/old-portfolio) branch.
+## Credits
+
+- The idea of a pool as a portfolio comes from [kiabai.me](https://kiabai.me/). The code, the objects and the content here are my own.
+- Content rises into view with `AnimatedContent` from [React Bits](https://reactbits.dev/), under the license in `site/components/react-bits/`.
+
+My earlier portfolios are kept on the [`previous-version`](https://github.com/NightRaven20x/essam-portfolio/tree/previous-version) and [`old-portfolio`](https://github.com/NightRaven20x/essam-portfolio/tree/old-portfolio) branches.

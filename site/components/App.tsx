@@ -1,0 +1,198 @@
+'use client';
+
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { contact, floating, hello, person, projects, ui } from '@/content';
+import { asset } from '@/lib/asset';
+import { homeLayout, homeWords, laneLayout } from '@/lib/pool/layout';
+import type { Pool } from '@/lib/pool/pool';
+import { ROOMS } from './rooms';
+
+const IDS = floating.map((f) => f.id);
+const BASE = `${asset('')}/`;
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+// A preview that is not served from its own address keeps the page in the hash instead.
+const HASHED = BASE.startsWith('.');
+const pathOf = (room: string | null) => (HASHED ? `#${room ?? ''}` : !room ? BASE : room === 'about' ? `${BASE}#about` : `${BASE}work/${room}/`);
+const roomAt = ({ pathname, hash }: Location) => {
+  const slug = /work\/([\w-]+)/.exec(pathname)?.[1];
+  if (slug && ROOMS[slug]) return slug;
+  if (ROOMS[hash.slice(1)]) return hash.slice(1);
+  return hash === '#club' ? 'about' : null;
+};
+
+export function App({ initial = null }: { initial?: string | null }) {
+  const [room, setRoom] = useState<string | null>(initial);
+  const [leaving, setLeaving] = useState(false);
+  const [hover, setHover] = useState<string | null>(null);
+  const [note, setNote] = useState(false);
+  const [night, setNight] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const labels = useRef<Record<string, HTMLButtonElement | null>>({});
+  const scroller = useRef<HTMLElement>(null);
+  const card = useRef<HTMLDialogElement>(null);
+  const pool = useRef<Pool | null>(null);
+  const now = useRef(room);
+  const timer = useRef(0);
+
+  const show = useCallback((next: string | null) => {
+    if (next === now.current) return;
+    const had = now.current;
+    now.current = next;
+    clearTimeout(timer.current);
+    const swap = () => { setLeaving(false); setRoom(next); };
+    if (had) { setLeaving(true); timer.current = window.setTimeout(swap, 170); } else swap();
+    window.dispatchEvent(new Event('pool:arrange'));
+  }, []);
+
+  const open = useCallback((id: string | null) => {
+    if (id === 'contact') { setNote(true); return; }
+    setNote(false);
+    if (id === now.current) { scroller.current?.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    try { history.pushState(null, '', pathOf(id)); } catch { /* sandboxed preview */ }
+    show(id);
+  }, [show]);
+
+  // The address decides which page is open, so links, Back and refresh all work.
+  useEffect(() => {
+    const read = () => {
+      setNote(location.hash === '#contact');
+      show(roomAt(location));
+    };
+    read();
+    setNight(document.documentElement.dataset.theme !== 'day');
+    window.addEventListener('popstate', read);
+    return () => window.removeEventListener('popstate', read);
+  }, [show]);
+
+  useEffect(() => {
+    let dead = false, stop = () => {};
+    const el = canvas.current!;
+    (async () => {
+      const [{ Pool }] = await Promise.all([import('@/lib/pool/pool'), document.fonts.load('700 40px "Alexandria Variable"').catch(() => [])]);
+      if (dead) return;
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let p: Pool;
+      try {
+        p = new Pool({
+          canvas: el, asset, calm,
+          night: document.documentElement.dataset.theme !== 'day',
+          onPick: (id) => open(id),
+          onHover: setHover,
+          place: (id, x, y, size, shown) => {
+            const b = labels.current[id];
+            if (!b) return;
+            b.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+            b.style.setProperty('--size', `${size.toFixed(1)}px`);
+            b.style.opacity = String(shown);
+          },
+        });
+      } catch {
+        setFailed(true);
+        return;
+      }
+      pool.current = p;
+      const font = '"Alexandria Variable", sans-serif';
+      const lay = (how: 'drop' | 'swim' | 'jump') => {
+        const w = innerWidth, h = innerHeight;
+        const home = homeLayout(w, h, IDS);
+        if (how !== 'swim') p.resize(w, h);
+        p.arrange(now.current ? laneLayout(w, h, IDS, now.current) : home, how);
+        if (how !== 'swim') p.write(homeWords(w, h, home.pool, hello.title, hello.lines, font), home.depth, font);
+      };
+      const swim = () => lay('swim'), jump = () => lay('jump');
+      lay('drop');
+      await p.ready();
+      if (dead) { p.dispose(); return; }
+      p.start();
+      el.dataset.on = '';
+      window.addEventListener('pool:arrange', swim);
+      window.addEventListener('resize', jump);
+      if (location.hostname === 'localhost') Object.assign(window, { pool: p });
+      stop = () => { window.removeEventListener('pool:arrange', swim); window.removeEventListener('resize', jump); p.dispose(); };
+    })();
+    return () => { dead = true; stop(); };
+  }, [open]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = night ? 'night' : 'day';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', night ? '#16131e' : '#f3f0ea');
+    pool.current?.setNight(night);
+  }, [night]);
+
+  useEffect(() => {
+    const title = room === 'about' ? 'About' : projects.find((p) => p.slug === room)?.title;
+    document.title = title ? `${title} · ${person.name}` : person.name;
+  }, [room]);
+
+  useBrowserLayoutEffect(() => {
+    const d = card.current!;
+    if (note && !d.open) d.showModal();
+    if (!note && d.open) d.close();
+  }, [note]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !card.current?.open && now.current) open(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const flip = () => {
+    setNight(!night);
+    try { localStorage.setItem('theme', night ? 'day' : 'night'); } catch { /* private browsing */ }
+  };
+  const Room = room ? ROOMS[room] : null;
+
+  return (
+    <div className="app" data-open={room ? '' : undefined} data-flat={failed ? '' : undefined}>
+      <canvas ref={canvas} aria-hidden="true" />
+
+      <header>
+        <a className="name" href={pathOf(null)} onClick={(e) => { e.preventDefault(); open(null); }}>{person.name}</a>
+        {room && <a className="back" href={pathOf(null)} onClick={(e) => { e.preventDefault(); open(null); }}><i aria-hidden="true">←</i> {ui.back}</a>}
+        <button className="theme" role="switch" aria-checked={night} aria-label="Night mode" onClick={flip}>
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" /><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+            <svg viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2Z" /></svg>
+          </span>
+        </button>
+      </header>
+
+      <nav className="labels" aria-label="Pages">
+        {floating.map(({ id, label }) => (
+          <button
+            key={id} ref={(el) => { labels.current[id] = el; }}
+            data-hover={hover === id ? '' : undefined} aria-current={room === id ? 'page' : undefined}
+            onClick={() => open(id)} onFocus={() => pool.current?.point(id)} onBlur={() => pool.current?.point(null)}
+            onPointerEnter={() => pool.current?.point(id)} onPointerLeave={() => pool.current?.point(null)}
+          >
+            <span>{label}</span>
+          </button>
+        ))}
+      </nav>
+
+      {!room && <h1 className="sr">{person.name}. {hello.lines.join(' ')}</h1>}
+      {Room && (
+        <main className="room" ref={scroller} key={room} data-leaving={leaving ? '' : undefined} tabIndex={-1}>
+          <Room go={open} />
+        </main>
+      )}
+
+      <dialog ref={card} className="note" aria-labelledby="note-title" onClose={() => setNote(false)} onClick={(e) => { if (e.target === e.currentTarget) setNote(false); }}>
+        <div>
+          <button className="close" onClick={() => setNote(false)} aria-label={ui.close}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+          <h2 id="note-title">{contact.title}</h2>
+          <p>{contact.body}</p>
+          <a className="mail" href={`mailto:${person.email}`}>{person.email}</a>
+          <p className="links">
+            <a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href={person.github} target="_blank" rel="noreferrer">GitHub</a>
+          </p>
+        </div>
+      </dialog>
+    </div>
+  );
+}

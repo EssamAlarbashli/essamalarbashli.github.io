@@ -1,7 +1,5 @@
 /**
  * Every word on the site lives here.
- *
- * To take a project off the site, remove its card from `work.projects`.
  */
 export const person = {
   name: 'Essam Alarbashli',
@@ -10,57 +8,49 @@ export const person = {
   github: 'https://github.com/NightRaven20x',
 };
 
-export const hero = {
-  headline: 'I design and build websites your team can run.',
-  sub: 'Full-stack developer and UI/UX designer in Algiers. I work in English and Arabic.',
-  cta: 'See the work',
-  nav: [
-    { id: 'about', label: 'About' },
-    { id: 'work', label: 'Work' },
-    { id: 'club', label: 'Club' },
-    { id: 'contact', label: 'Contact' },
-  ],
-  steps: [
-    { title: 'First, the design.', body: 'Every screen starts in Figma, with spacing, type and states worked out before any code.' },
-    { title: 'Then, the build.', body: 'The design becomes components in React, Next.js and TypeScript, with a database behind them.' },
-    { title: 'Then it’s yours.', body: 'Your team writes a draft in the admin panel and publishes it. The page changes.' },
-  ],
-  draft: 'Your team can change this line.',
+/** Laid in small tiles on the floor of the pool. */
+export const hello = {
+  title: 'Hi, I’m Essam.',
+  lines: ['I design and build websites', 'your team can run.'],
 };
 
-export const intro = {
-  text: 'I’m Essam. I draw the screens, write the code behind them, and leave the people who own the site with a panel they can run themselves.',
+/** Everything that floats in the pool, in the order it lines up beside an open page. */
+export const floating = [
+  { id: 'about', label: 'About me' },
+  { id: 'triangle-events', label: 'Triangle Events' },
+  { id: 'hiking-seekers', label: 'Hiking Seekers' },
+  { id: 'club-websites', label: 'Club websites' },
+  { id: 'brand-design', label: 'Brand design' },
+  { id: 'horror-game', label: 'Horror game' },
+  { id: 'contact', label: 'Say hi' },
+] as const;
+
+export const projects = [
+  { slug: 'triangle-events', title: 'Triangle Events', line: 'A website and staff portal for a Saudi events company.' },
+  { slug: 'hiking-seekers', title: 'Hiking Seekers', line: 'A trip booking site for guided day hikes from Algiers.' },
+  { slug: 'club-websites', title: 'Club websites', line: 'Four event sites, built with my club team.' },
+  { slug: 'brand-design', title: 'Brand design', line: 'A wellness clinic and a design competition.' },
+  { slug: 'horror-game', title: 'Horror game', line: 'A first-person game in Unity, still in development.' },
+];
+
+export const ui = { back: 'Back to the pool', next: 'Swim to', close: 'Close', day: 'Day', night: 'Night' };
+
+export const about = {
+  title: 'I’m Essam.',
+  lead: 'I draw the screens, write the code behind them, and leave the people who own the site with a panel they can run themselves.',
+  body: 'I’m a full-stack developer and UI/UX designer in Algiers, working in English and Arabic. I study Computer Science and AI at Numidia Institute of Technology, and finish in 2028.',
   image: '/img/arc26_03.webp',
   alt: 'Essam filming with a handheld camera from the audience seats at ARC’26',
 };
 
 export const skills = {
   title: 'What I work with',
-  groups: [
-    { title: 'Interface', items: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'React Native'] },
-    { title: 'Server and data', items: ['Node.js', 'PostgreSQL', 'SQL', 'Zod', 'Supabase', 'Payload CMS'] },
-    { title: 'AI', items: ['Python', 'Machine learning models'] },
-    { title: 'Games and low level', items: ['Unity', 'C', 'Assembly'] },
-    { title: 'Design and testing', items: ['Figma', 'UI/UX design', 'Arabic and English layouts', 'Playwright'] },
+  items: [
+    'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'React Native', 'Node.js', 'PostgreSQL', 'SQL', 'Zod', 'Supabase', 'Payload CMS',
+    'Python', 'Machine learning models', 'Unity', 'C', 'Assembly', 'Figma', 'UI/UX design', 'Arabic and English layouts', 'Playwright',
   ],
+  note: 'I use AI tools to support my work. In progress: ClothTech, an AI wardrobe app in React Native.',
 };
-
-/** The cards on the home page, in order. Each one opens its own page at /work/<slug>/. */
-export const work = {
-  title: 'My work',
-  body: 'Five projects. Pick one to see how it came together.',
-  open: 'View project',
-  next: 'Next project',
-  all: 'All projects',
-  projects: [
-    { slug: 'triangle-events', title: 'Triangle Events', line: 'A website and staff portal for a Saudi events company.', image: '/img/tri-home.webp', width: 1630, height: 814, alt: 'Triangle Events home page' },
-    { slug: 'hiking-seekers', title: 'Hiking Seekers', line: 'A trip booking site for guided day hikes from Algiers.', image: '/img/hs-home.webp', width: 1630, height: 813, alt: 'Hiking Seekers home page' },
-    { slug: 'club-websites', title: 'Club websites', line: 'Four event sites, built with my club team.', image: '/img/site-jammy.webp', width: 1280, height: 2700, alt: 'Jammy Jam website in a retro pixel game style' },
-    { slug: 'brand-design', title: 'Brand design', line: 'A wellness clinic and a design competition.', image: '/img/adalyn-card.webp', width: 1003, height: 648, alt: 'ADALYN business card with blue watercolor flowers' },
-    { slug: 'horror-game', title: 'Horror game', line: 'A first-person game in Unity, still in development.', image: '/img/game-lane.webp', width: 1536, height: 864, alt: 'A hand holds a lighter in a dark hall' },
-  ],
-};
-export type Project = (typeof work.projects)[number];
 
 export const triangle = {
   label: 'My work: website',
@@ -68,30 +58,44 @@ export const triangle = {
   summary: 'I designed and built this website for a Saudi events company. It’s in Arabic and English, with a private portal for the staff.',
   url: 'https://triangle.sa',
   urlLabel: 'Visit triangle.sa',
-  steps: [
-    { title: 'One page that tells the story', body: 'Who they are, how they work, what they offer, and a way to ask for a consultation.' },
-    { title: 'The same page, from the right', body: 'The Arabic site is a full version of the design with its own typeface. The logo, the menu, the icons and the arrows all change sides.' },
-    { title: 'Staff run it themselves', body: 'Edits stay in private drafts until someone publishes. If two people change the same thing, the second gets a warning and nothing is lost.' },
-  ],
+  // Where each part of the home page starts, in pixels down the long screenshot.
+  page: {
+    src: '/img/tri-long.webp', alt: 'The whole Triangle Events home page, from the opening photo to the events', width: 1279, height: 3948,
+    stops: [{ label: 'Home', at: 0 }, { label: 'About', at: 800 }, { label: 'Process', at: 1700 }, { label: 'Services', at: 2570 }, { label: 'Events', at: 3200 }],
+  },
+  site: { title: 'One page, start to finish', body: 'It says who they are, how they work and what they offer, and ends with a way to ask for a consultation.' },
+  arabic: { title: 'The same page, from the right', body: 'The Arabic site is a full version of the design with its own typeface. The logo, the menu, the icons and the arrows all change sides.', image: '/img/tri-long-ar.webp', alt: 'The Triangle Events home page in Arabic' },
+  phone: {
+    title: 'Made for the phone too', body: 'Both languages are laid out again for a small screen.',
+    images: [
+      { image: '/img/tri-phone-ar-about.webp', alt: 'The About section in Arabic on a phone' },
+      { image: '/img/tri-phone-en-home.webp', alt: 'The home page in English on a phone' },
+      { image: '/img/tri-phone-ar-services.webp', alt: 'The services in Arabic on a phone' },
+    ],
+  },
+  staff: { title: 'Staff run it themselves', body: 'Edits stay in private drafts until someone publishes. If two people change the same thing, the second gets a warning and nothing is lost.' },
   note: 'Admin screen from the design file, with sample data.',
   stack: 'Next.js, TypeScript, Tailwind CSS, Supabase, Playwright',
 };
 
 export const hiking = {
-  label: 'My work: website',
   title: 'Hiking Seekers',
+  summary: 'I built this trip booking site for guided day hikes from Algiers. It’s in English, French and Arabic.',
   url: 'https://hiking-seekers-web.vercel.app',
   urlLabel: 'Visit Hiking Seekers',
-  hike: 'Akouker summit',
-  climb: 900,
-  steps: [
-    { title: 'Hiking Seekers', body: 'I built this trip booking site for guided day hikes from Algiers. It’s in English, French and Arabic.' },
-    { title: 'Pick a hike', body: 'A hike that’s too hard spoils the day, so distance, climb, time and price come first.' },
-    { title: 'Send a request', body: 'Name, number, how many people. There is no account to make and nothing to pay online.', note: 'From the design file.' },
-    { title: 'The team confirms', body: 'They see who still has to reply, with a WhatsApp message ready in the guest’s own language. When a trip is full, a waiting list opens.', note: 'From the design file, with sample data.' },
-    { title: 'Pay in cash on the day', body: 'That’s how the customers pay, so I built the booking around it. The site is live and I’m still adding to it.', note: 'An earlier version of the site was designed with', credit: 'Nihad Benane' },
-  ],
   stack: 'Next.js, TypeScript, Payload CMS, PostgreSQL, Playwright',
+  site: { title: 'Find a hike', body: 'You can search by place, difficulty and date, or go straight to the upcoming hikes. The site is live and I’m still adding to it.', image: '/img/hs-long.webp', alt: 'The Hiking Seekers home page, then the list of upcoming hikes' },
+  pick: {
+    title: 'Pick the right one', body: 'A hike that’s too hard spoils the day, so distance, climb, time and price come first.',
+    images: [
+      { image: '/img/hs-phone-trips.webp', alt: 'The list of hikes on a phone' },
+      { image: '/img/hs-phone-trip.webp', alt: 'One hike on a phone, with distance, climb, time and price' },
+      { image: '/img/hs-phone-ar.webp', alt: 'The home page in Arabic on a phone' },
+    ],
+  },
+  request: { title: 'Send a request', body: 'Name, number, how many people. There is no account to make and nothing to pay online.', note: 'From the design file.', image: '/img/hs-book.webp', alt: 'The request form, with the chosen hike beside it' },
+  confirm: { title: 'The team confirms', body: 'They see who still has to reply, with a WhatsApp message ready in the guest’s own language. When a trip is full, a waiting list opens.', note: 'From the design file, with sample data.', image: '/img/hs-admin.webp', alt: 'The admin list for tomorrow’s hike, with sample guests' },
+  pay: { title: 'Pay in cash on the day', body: 'That’s how the customers pay, so I built the booking around it.', note: 'An earlier version of the site was designed with', credit: 'Nihad Benane' },
 };
 
 export const sites = {
@@ -122,17 +126,17 @@ export const brand = {
     { name: 'Gold', hex: '#b58e4c', share: 3 },
   ],
   pages: [
-    { image: '/img/adalyn-logo.webp', alt: 'Guideline page: which backgrounds the logo can sit on, and which it can’t' },
-    { image: '/img/adalyn-type.webp', alt: 'Guideline page: the two typefaces, Cormorant Garamond and Readex Pro, in Latin and Arabic' },
-    { image: '/img/adalyn-voice.webp', alt: 'Guideline page: the same message set in English, French and Arabic' },
+    { label: 'Logo', image: '/img/guide-8.webp', alt: 'Guideline page: which backgrounds the logo can sit on, and which it can’t' },
+    { label: 'Type', image: '/img/guide-12.webp', alt: 'Guideline page: the two typefaces, Cormorant Garamond and Readex Pro' },
+    { label: 'Languages', image: '/img/guide-13.webp', alt: 'Guideline page: the same message set in English, French and Arabic' },
+    { label: 'Flowers', image: '/img/guide-14.webp', alt: 'Guideline page: how to use the watercolor flowers' },
+    { label: 'Voice', image: '/img/guide-17.webp', alt: 'Guideline page: explain, don’t sell' },
   ],
   event: {
     name: 'Elevate 2026',
     body: 'Branding for our club’s design competition. The canvas grid, the toolbars and the blue run through the announcements and the website.',
-    images: [
-      { image: '/img/elevate-post.webp', width: 550, height: 688, alt: 'Elevate announcement: “Registration are now open, 12-13 Feb” on a design canvas grid, with floating toolbars' },
-      { image: '/img/site-elevate.webp', width: 1280, height: 1450, alt: 'The Elevate website, using the same grid and blue' },
-    ],
+    post: { image: '/img/elevate-post.webp', alt: 'Elevate announcement: “Registration are now open, 12-13 Feb” on a design canvas grid, with floating toolbars' },
+    site: { image: '/img/site-elevate.webp', alt: 'The Elevate website, using the same grid and blue' },
   },
 };
 
@@ -150,15 +154,15 @@ export const game = {
 export const club = {
   title: 'I also run the events.',
   body: 'I’m Vice President of the NIT Computer Society in Algiers, about 200 members. Before that I led its development team.',
-  cards: [
-    { title: 'ARC’26', theme: 'arc', body: 'Media Manager for a two-day symposium on AI, robotics and cybersecurity. I ran the coverage and interviewed speakers.', image: '/img/arc26_01.webp', ratio: '1400 / 933', alt: 'Essam interviewing a speaker at ARC’26' },
-    { title: 'The talks', theme: 'arc', body: 'A few seconds from the main stage at ARC’26.', image: '/img/arc26-poster.webp', ratio: '720 / 640', alt: 'Short clip of talks at ARC’26', video: '/img/arc26.mp4' },
-    { title: 'Arena', theme: 'arena', logo: '/img/logo-arena.webp', body: 'Code, logic and reverse coding against the clock. I led the team behind the website.', image: '/img/arena.webp', ratio: '960 / 1280', alt: 'Essam helping a participant at a laptop during Arena' },
-    { title: 'NCS HACK 3.0', theme: 'hack', body: 'Event Manager for our three-day hackathon in June 2026: planning, budget, and fixing problems while teams built through the night.', image: '/img/ncshack.webp', ratio: '998 / 768', alt: 'Essam with a teammate at NCS HACK' },
-    { title: 'Elevate 2026', theme: 'elevate', logo: '/img/logo-elevate.webp', body: 'I hosted this two-day design competition on stage, after helping build its website.', image: '/img/elevate.webp', ratio: '960 / 1280', alt: 'Essam on stage presenting “What is Elevate?”' },
-    { title: 'Jammy Jam', theme: 'jammy', logo: '/img/logo-jammy.webp', body: 'A seven-day game jam. I led the team behind its website.', image: '/img/jammy.webp', ratio: '853 / 1280', alt: 'Essam in front of the Jammy Jam banner' },
-    { title: 'Ignite', theme: 'ignite', logo: '/img/logo-ignite.webp', body: 'Event Manager for the December 2025 ideathon, and one of its presenters.', image: '/img/ignite.webp', ratio: '1', alt: 'Essam speaking at a microphone at the Ignite ideathon' },
-  ] as { title: string; body: string; image: string; alt: string; ratio: string; theme: string; logo?: string; video?: string }[],
+  photos: [
+    { title: 'ARC’26', body: 'Media Manager for a two-day symposium on AI, robotics and cybersecurity. I interviewed the speakers.', image: '/img/arc26_01.webp', alt: 'Essam interviewing a speaker at ARC’26', ratio: 1.5 },
+    { title: 'NCS HACK 3.0', body: 'Event Manager for our three-day hackathon in June 2026.', image: '/img/ncshack.webp', alt: 'Essam with a teammate at NCS HACK', ratio: 1.299 },
+    { title: 'Elevate 2026', body: 'I hosted this two-day design competition on stage.', image: '/img/elevate.webp', alt: 'Essam on stage presenting “What is Elevate?”', ratio: 0.75 },
+    { title: 'Jammy Jam', body: 'A seven-day game jam. I led the team behind its website.', image: '/img/jammy.webp', alt: 'Essam in front of the Jammy Jam banner', ratio: 0.666 },
+    { title: 'Arena', body: 'A coding competition. I led the team behind its website.', image: '/img/arena.webp', alt: 'Essam helping a participant at a laptop during Arena', ratio: 0.75 },
+    { title: 'Ignite', body: 'Event Manager and presenter for the December 2025 ideathon.', image: '/img/ignite.webp', alt: 'Essam speaking at a microphone at the Ignite ideathon', ratio: 1 },
+  ],
+  talks: { title: 'On the main stage at ARC’26', body: 'A few seconds from the talks. I ran the coverage.', video: '/img/arc26.mp4', poster: '/img/arc26-poster.webp', alt: 'Short clip of talks at ARC’26' },
 };
 
 export const background = {
@@ -168,11 +172,6 @@ export const background = {
     { when: '2024 – 2025', what: 'Workforce Coordinator, ARGA', where: 'Diriyah Season in Riyadh, Red Sea Film Festival in Jeddah' },
     { when: '2024', what: 'Accreditation Supervisor, Epic Saudi', where: 'Formula SAL GT, Jeddah' },
     { when: '2022', what: 'Accreditation Agent, Sela', where: 'Jeddah Season' },
-  ],
-  facts: [
-    { title: 'Studying', body: 'Computer Science and AI at Numidia Institute of Technology, finishing in 2028.' },
-    { title: 'Working on', body: 'ClothTech, an AI wardrobe app in React Native, and a first-person horror game in Unity with a student team.' },
-    { title: 'Using AI', body: 'I use AI tools to support my work.' },
   ],
 };
 
