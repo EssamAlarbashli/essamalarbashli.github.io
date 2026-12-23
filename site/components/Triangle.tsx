@@ -84,10 +84,10 @@ export function Triangle() {
         <div className="screens">
           <div className="site frame">
             <div className="film">
-              <img src={asset('/img/tri-home.webp')} alt="Triangle Events home page in English" width={1900} height={1200} />
+              <img src={asset('/img/tri-home.webp')} alt="Triangle Events home page in English" width={1630} height={814} />
               <div className="pair">
-                <img src={asset('/img/tri-en.webp')} alt="The services section in English, with the heading on the left" width={1900} height={1200} />
-                <img className="arabic" src={asset('/img/tri-ar.webp')} alt="The same section in Arabic, mirrored, with the heading on the right" width={1900} height={1200} />
+                <img src={asset('/img/tri-en.webp')} alt="The services section in English, with the heading on the left" width={1513} height={639} />
+                <img className="arabic" src={asset('/img/tri-ar.webp')} alt="The same section in Arabic, mirrored, with the heading on the right" width={1513} height={639} />
                 <div className="seam" aria-hidden="true"><span>EN</span><span lang="ar">ع</span></div>
               </div>
             </div>

@@ -18,6 +18,7 @@ export const hero = {
   },
   cta: { en: 'See the work', ar: 'شاهد الأعمال' },
   nav: [
+    { id: 'about', en: 'About', ar: 'عني' },
     { id: 'work', en: 'Work', ar: 'الأعمال' },
     { id: 'club', en: 'Club', ar: 'النادي' },
     { id: 'contact', en: 'Contact', ar: 'تواصل' },
@@ -99,7 +100,7 @@ export const brand = {
   label: 'My work: brand design',
   title: 'Brand design, down to the rules.',
   name: 'ADALYN Wellness Clinic',
-  body: 'A brand guideline and business card for a doctor-led clinic in Algiers. It covers color, type, layout and tone of voice, in English, French and Arabic.',
+  body: 'A brand guideline and business card for a doctor-led clinic in Algiers. The clinic supplied its logo, and I built the rest around it. It covers color, type, layout and tone of voice, in English, French and Arabic.',
   card: { image: '/img/adalyn-card.webp', alt: 'ADALYN business card: the logo on warm linen, with blue watercolor flowers and a thin gold line in the corner' },
   coloursNote: 'Mostly linen, then blue, with a touch of gold.',
   // Shares come from the guideline's own proportion chart.

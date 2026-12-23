@@ -126,7 +126,7 @@ export function HikingSeekers() {
         </div>
 
         <div className="shots">
-          <img className="shot wide" src={asset('/img/hs-home.webp')} alt="Hiking Seekers home page in English" width={1900} height={1200} />
+          <img className="shot wide" src={asset('/img/hs-home.webp')} alt="Hiking Seekers home page in English" width={1630} height={813} />
           <img className="shot phone" src={asset('/img/hs-trip.webp')} alt="Akouker summit trip page: 12 km, 900 m climb, 6 to 7 hours" width={420} height={923} />
           <img className="shot card" src={asset('/img/hs-form.webp')} alt="Booking request form" width={1104} height={1544} />
           <img className="shot wide" src={asset('/img/hs-admin.webp')} alt="Admin screen listing tomorrow’s hikers, with a WhatsApp message in Arabic" width={1771} height={982} />

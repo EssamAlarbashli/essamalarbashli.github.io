@@ -36,7 +36,7 @@ export function Contact() {
   useStage(ref, render);
 
   return (
-    <footer className="stage contact" id="contact" ref={ref} style={{ height: '130svh' }}>
+    <footer data-panel className="stage contact" id="contact" ref={ref} style={{ height: '130svh' }}>
       <div className="pin">
         <div className="ask">
           <h2>{contact.title}</h2>

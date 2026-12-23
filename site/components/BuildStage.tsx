@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useRef, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, type CSSProperties } from 'react';
 import { hero, person } from '@/content';
 import { Wall } from '@/components/Wall';
 import { lerp, range, smooth, windowed } from '@/lib/math';
@@ -21,6 +21,7 @@ const CAPTIONS: [number, number, number, number][] = [
   [0.49, 0.53, 0.67, 0.7],
   [0.72, 0.77, 2, 3],
 ];
+const [first, last] = person.name.split(' ');
 const TYPE = [0.79, 0.88] as const;
 const PUBLISH = 0.91;
 
@@ -51,6 +52,18 @@ export function BuildStage() {
       return { el, dx: width - 2 * left - el.offsetWidth };
     });
   }, []);
+
+  // Words change width when the typeface arrives, so measure once more then.
+  useEffect(() => {
+    let on = true;
+    Promise.all([document.fonts.load("600 16px 'Alexandria Variable'", 'Aa'), document.fonts.load("600 16px 'Alexandria Variable'", 'عني')])
+      .then(() => document.fonts.ready)
+      .then(() => {
+        const page = ref.current?.querySelector<HTMLElement>('.page');
+        if (on && page) measure(page);
+      });
+    return () => { on = false; };
+  }, [measure]);
 
   const render = useCallback((stage: HTMLElement, p: number, { small, resized }: StageInfo) => {
     const page = stage.querySelector<HTMLElement>('.page')!;
@@ -128,19 +141,14 @@ export function BuildStage() {
           <div className="page">
             <div className="ground" style={depth(0)} />
             <Wall style={depth(0.5)} />
-            <div className="el name" data-flip style={depth(3)}>{person.name}<span className="tag">Nav.tsx</span></div>
+            <div className="el name" data-flip style={depth(3)}>
+              <span>{first} <span className="last">{last}</span></span><span className="tag">Nav.tsx</span>
+            </div>
             <nav className="el menu" style={depth(3)} aria-label="Main">
               {hero.nav.map((item) => (
                 <a key={item.id} data-flip href={`#${item.id}`}><Both en={item.en} ar={item.ar} /></a>
               ))}
             </nav>
-            <div className="el work" data-flip style={depth(0.6)} aria-hidden="true">
-              <svg className="cross" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <path d="M0 0 100 100M100 0 0 100" vectorEffect="non-scaling-stroke" />
-              </svg>
-              <span className="size" />
-              <span className="tag">Work.tsx</span>
-            </div>
             <h1 className="el headline" data-flip style={depth(2.4)}>
               <Both {...hero.headline} live />
               <span className="size" aria-hidden="true" />
