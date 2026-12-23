@@ -157,7 +157,7 @@ export const background = {
   facts: [
     { title: 'Studying', body: 'Computer Science and AI at Numidia Institute of Technology, finishing in 2028.' },
     { title: 'Working on', body: 'ClothTech, an AI wardrobe app in React Native, and a first-person horror game in Unity with a student team.' },
-    { title: 'Using AI', body: 'AI tools are part of how I work, and I can explain everything I build.' },
+    { title: 'Using AI', body: 'I use AI tools to support my work.' },
   ],
 };
 
