@@ -1,15 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { contact, floating, hello, person, projects, ui } from '@/content';
 import { asset } from '@/lib/asset';
 import { homeLayout, homeWords, laneLayout } from '@/lib/pool/layout';
 import type { Pool } from '@/lib/pool/pool';
+import { Card } from './Card';
 import { ROOMS } from './rooms';
 
 const IDS = floating.map((f) => f.id);
 const BASE = `${asset('')}/`;
-const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 // A preview that is not served from its own address keeps the page in the hash instead.
 const HASHED = BASE.startsWith('.');
@@ -25,13 +25,12 @@ export function App({ initial = null }: { initial?: string | null }) {
   const [room, setRoom] = useState<string | null>(initial);
   const [leaving, setLeaving] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
-  const [note, setNote] = useState(false);
+  const [card, setCard] = useState(false);
   const [night, setNight] = useState(true);
   const [failed, setFailed] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const labels = useRef<Record<string, HTMLButtonElement | null>>({});
   const scroller = useRef<HTMLElement>(null);
-  const card = useRef<HTMLDialogElement>(null);
   const pool = useRef<Pool | null>(null);
   const now = useRef(room);
   const timer = useRef(0);
@@ -47,8 +46,8 @@ export function App({ initial = null }: { initial?: string | null }) {
   }, []);
 
   const open = useCallback((id: string | null) => {
-    if (id === 'contact') { setNote(true); return; }
-    setNote(false);
+    if (id === 'contact') { setCard(true); return; }
+    setCard(false);
     if (id === now.current) { scroller.current?.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     try { history.pushState(null, '', pathOf(id)); } catch { /* sandboxed preview */ }
     show(id);
@@ -57,7 +56,7 @@ export function App({ initial = null }: { initial?: string | null }) {
   // The address decides which page is open, so links, Back and refresh all work.
   useEffect(() => {
     const read = () => {
-      setNote(location.hash === '#contact');
+      setCard(location.hash === '#contact');
       show(roomAt(location));
     };
     read();
@@ -126,14 +125,8 @@ export function App({ initial = null }: { initial?: string | null }) {
     document.title = title ? `${title} · ${person.name}` : person.name;
   }, [room]);
 
-  useBrowserLayoutEffect(() => {
-    const d = card.current!;
-    if (note && !d.open) d.showModal();
-    if (!note && d.open) d.close();
-  }, [note]);
-
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !card.current?.open && now.current) open(null); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]') && now.current) open(null); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
@@ -179,20 +172,7 @@ export function App({ initial = null }: { initial?: string | null }) {
         </main>
       )}
 
-      <dialog ref={card} className="note" aria-labelledby="note-title" onClose={() => setNote(false)} onClick={(e) => { if (e.target === e.currentTarget) setNote(false); }}>
-        <div>
-          <button className="close" onClick={() => setNote(false)} aria-label={ui.close}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-          </button>
-          <h2 id="note-title">{contact.title}</h2>
-          <p>{contact.body}</p>
-          <a className="mail" href={`mailto:${person.email}`}>{person.email}</a>
-          <p className="links">
-            <a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href={person.github} target="_blank" rel="noreferrer">GitHub</a>
-          </p>
-        </div>
-      </dialog>
+      {card && <Card from={labels.current.contact} onClose={() => setCard(false)} />}
     </div>
   );
 }

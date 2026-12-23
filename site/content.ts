@@ -35,6 +35,15 @@ export const projects = [
 
 export const ui = { back: 'Back to the pool', next: 'Swim to', close: 'Close', day: 'Day', night: 'Night' };
 
+/** The card that comes out of the pool when you pick the bottle. */
+export const card = {
+  role: 'Full-stack developer and UI/UX designer',
+  place: 'Algiers',
+  back: 'Open to remote internships and freelance projects, in Arabic or English.',
+  turn: 'Turn it over',
+  write: 'Email me',
+};
+
 export const about = {
   title: 'I’m Essam.',
   lead: 'I draw the screens, write the code behind them, and leave the people who own the site with a panel they can run themselves.',
