@@ -23,12 +23,13 @@ export function Game() {
   useStage(ref, render);
 
   return (
-    <section className="stage game" id="game" ref={ref} style={{ height: '210svh' }}>
+    <section data-panel className="stage game" id="game" ref={ref} style={{ height: '210svh' }}>
       <div className="pin">
         <img className="lane" src={asset(game.dark.image)} alt={game.dark.alt} width={1536} height={864} loading="lazy" />
         <img className="alarm" src={asset(game.red.image)} alt={game.red.alt} width={1536} height={864} loading="lazy" />
         <div className="game-words">
           <div>
+            <p className="label">{game.label}</p>
             <h2>{game.title}</h2>
             <p>{game.body}</p>
           </div>

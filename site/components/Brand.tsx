@@ -34,7 +34,9 @@ export function Brand() {
   return (
     <section className="brand" id="brand" ref={ref}>
       <img className="floral" src={asset('/img/adalyn-floral.webp')} alt="" width={650} height={560} loading="lazy" />
+      <div className="panel-screen" data-panel>
       <div className="lead">
+        <p className="label">{brand.label}</p>
         <h2>{brand.title}</h2>
       </div>
       <div className="adalyn">
@@ -44,6 +46,8 @@ export function Brand() {
           <p>{brand.body}</p>
         </div>
       </div>
+      </div>
+      <div className="panel-screen" data-panel>
       <div className="palette">
         <ul className="swatches" aria-label="Brand colors">
           {brand.colours.map((c) => <li key={c.hex} style={{ background: c.hex, flexGrow: c.share }} aria-label={c.name} />)}
@@ -57,7 +61,8 @@ export function Brand() {
           ))}
         </div>
       </div>
-      <div className="event">
+      </div>
+      <div className="event panel-screen" data-panel>
         <div>
           <h3>{brand.event.name}</h3>
           <p>{brand.event.body}</p>

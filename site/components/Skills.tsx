@@ -28,10 +28,11 @@ export function Skills() {
 
   return (
     <section className="skills" id="about" ref={ref}>
-      <div className="who">
+      <div className="who panel-screen" data-panel>
         <p className="line">{intro.text.split(' ').map((word, i) => <span key={i}>{word} </span>)}</p>
         <div className="me"><img src={asset(intro.image)} alt={intro.alt} width={1500} height={1000} loading="lazy" /></div>
       </div>
+      <div className="panel-screen" data-panel>
       <h2>{skills.title}</h2>
       <dl>
         {skills.groups.map((group) => (
@@ -41,6 +42,7 @@ export function Skills() {
           </div>
         ))}
       </dl>
+      </div>
     </section>
   );
 }

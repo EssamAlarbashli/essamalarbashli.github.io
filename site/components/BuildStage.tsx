@@ -105,7 +105,7 @@ export function BuildStage() {
   useStage(ref, render);
 
   return (
-    <section className="stage build" id="top" ref={ref} style={{ height: '380svh' }}>
+    <section data-panel className="stage build" id="top" ref={ref} style={{ height: '380svh' }}>
       <div className="pin">
         <div className="captions">
           {hero.steps.map((step, i) => (

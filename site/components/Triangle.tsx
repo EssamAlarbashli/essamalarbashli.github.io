@@ -7,8 +7,8 @@ import { easeOut, lerp, range, smooth, windowed } from '@/lib/math';
 import { useStage, type StageInfo } from '@/lib/scroll';
 
 /*
- *   0.00–0.14  title, while the stripes grow
- *   0.12–0.42  the site arrives and scrolls from its opening to the services section
+ *   0.00–0.12  whose project it is, with the site beside the words
+ *   0.12–0.42  the site moves to the middle and scrolls from its opening to the services section
  *   0.46–0.66  a seam crosses the screen and the English page becomes the Arabic one
  *   0.72–1.00  the admin portal comes forward
  */
@@ -22,7 +22,7 @@ const CAPTIONS: [number, number, number, number][] = [
 export function Triangle() {
   const ref = useRef<HTMLElement>(null);
 
-  const render = useCallback((stage: HTMLElement, p: number, { small }: StageInfo) => {
+  const render = useCallback((stage: HTMLElement, p: number, { vw, vh, small }: StageInfo) => {
     const $ = (s: string) => stage.querySelector<HTMLElement>(s)!;
 
     stage.querySelectorAll<HTMLElement>('.stripes i').forEach((el, i) => {
@@ -35,10 +35,14 @@ export function Triangle() {
     $('.opening').style.transform = `translate3d(0, ${-leave * 24}svh, 0)`;
     $('.opening').style.visibility = leave > 0.99 ? 'hidden' : 'visible';
 
-    const enter = easeOut(range(p, 0.1, 0.25));
+    const enter = smooth(range(p, 0.1, 0.24));
     const back = smooth(range(p, 0.7, 0.82));
     const site = $('.site');
-    site.style.transform = `translate3d(0, ${lerp(110, 0, enter) - back * 7}svh, 0) scale(${lerp(0.9, 1, enter) - back * 0.12})`;
+    // Beside the words it takes just over half the width, centered on the screen's height.
+    const beside = small ? 1 : Math.min(1.1, (vw * 0.54) / site.offsetWidth);
+    const x = small ? 0 : vw * 0.96 - (site.offsetWidth * beside) / 2 - vw / 2;
+    const y = small ? vh * (vh < 700 ? 0.47 : 0.42) : vh * 0.53 - site.offsetTop - site.offsetHeight / 2;
+    site.style.transform = `translate3d(${lerp(x, 0, enter)}px, ${lerp(y, 0, enter) - back * vh * 0.07}px, 0) scale(${lerp(beside, 1, enter) - back * 0.12})`;
     site.style.opacity = String(1 - back * 0.7);
 
     // The page inside the frame scrolls from its opening section to its services.
@@ -66,22 +70,24 @@ export function Triangle() {
   useStage(ref, render);
 
   return (
-    <section className="stage triangle" id="triangle" ref={ref} style={{ height: '320svh' }} aria-label={triangle.title}>
+    <section data-panel className="stage triangle" id="triangle" ref={ref} style={{ height: '320svh' }} aria-label={triangle.title}>
       <div className="pin">
         <div className="stripes" aria-hidden="true">{STRIPES.map((c) => <i key={c} style={{ background: c }} />)}</div>
 
         <div className="opening">
+          <p className="label">{triangle.label}</p>
           <h2>{triangle.title}</h2>
           <p>{triangle.summary}</p>
+          <a className="link visit" href={triangle.url} target="_blank" rel="noreferrer">{triangle.urlLabel}</a>
         </div>
 
         <div className="screens">
           <div className="site frame">
             <div className="film">
-              <img src={asset('/img/tri-home.webp')} alt="Triangle Events home page in English" width={1630} height={814} />
+              <img src={asset('/img/tri-home.webp')} alt="Triangle Events home page in English" width={1900} height={1200} />
               <div className="pair">
-                <img src={asset('/img/tri-en.webp')} alt="The services section in English, with the heading on the left" width={1513} height={639} />
-                <img className="arabic" src={asset('/img/tri-ar.webp')} alt="The same section in Arabic, mirrored, with the heading on the right" width={1513} height={639} />
+                <img src={asset('/img/tri-en.webp')} alt="The services section in English, with the heading on the left" width={1900} height={1200} />
+                <img className="arabic" src={asset('/img/tri-ar.webp')} alt="The same section in Arabic, mirrored, with the heading on the right" width={1900} height={1200} />
                 <div className="seam" aria-hidden="true"><span>EN</span><span lang="ar">ع</span></div>
               </div>
             </div>
@@ -98,7 +104,7 @@ export function Triangle() {
               <div>
                 <p>{step.body}</p>
                 {i === 2 && <p className="note">{triangle.note} Built with {triangle.stack}.</p>}
-                {i === 2 && <a className="link" href={triangle.url} target="_blank" rel="noreferrer">{triangle.urlLabel}</a>}
+                {i === 2 && <a className="link visit" href={triangle.url} target="_blank" rel="noreferrer">{triangle.urlLabel}</a>}
               </div>
             </div>
           ))}

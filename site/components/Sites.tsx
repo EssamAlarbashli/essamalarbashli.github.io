@@ -6,6 +6,9 @@ import { asset } from '@/lib/asset';
 import { clamp, easeOut, lerp, range, smooth } from '@/lib/math';
 import { onFrame, prefersReducedMotion } from '@/lib/scroll';
 
+/** Two sites to a screen. */
+const ROWS = [sites.items.slice(0, 2), sites.items.slice(2)];
+
 /** Nothing is pinned here. Each site scrolls inside its own frame as the frame crosses the screen. */
 export function Sites() {
   const ref = useRef<HTMLElement>(null);
@@ -34,12 +37,15 @@ export function Sites() {
 
   return (
     <section className="sites" id="sites" ref={ref}>
-      <div className="lead">
+      {ROWS.map((row, i) => (
+      <div className="panel-screen" data-panel key={i}>
+      {i === 0 && <div className="lead">
+        <p className="label">{sites.label}</p>
         <h2>{sites.title}</h2>
         <p>{sites.body}</p>
-      </div>
+      </div>}
       <ul>
-        {sites.items.map((site) => (
+        {row.map((site) => (
           <li key={site.title}>
             <div className="browser">
               <img src={asset(site.image)} alt={site.alt} width={1280} height={site.height} loading="lazy" />
@@ -48,10 +54,12 @@ export function Sites() {
             <p>{site.body}</p>
             <p className="part">{site.part}</p>
             <p className="note">{site.stack}</p>
-            {site.url && <a className="link" href={site.url} target="_blank" rel="noreferrer">{site.urlLabel}</a>}
+            {site.url && <a className="link visit" href={site.url} target="_blank" rel="noreferrer">{site.urlLabel}</a>}
           </li>
         ))}
       </ul>
+      </div>
+      ))}
     </section>
   );
 }

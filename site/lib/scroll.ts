@@ -32,6 +32,45 @@ export function startScroll() {
   };
 }
 
+/**
+ * One section on screen at a time. When the visitor stops scrolling with the edge between two
+ * sections in view, the page finishes the move in the direction they
+ * were going, unless they had barely started it.
+ */
+export function settleOnSections() {
+  let moved = false;
+  let touching = false;
+  let lastY = window.scrollY;
+  let still = 0;
+  let down = true;
+  const onMove = () => { moved = true; still = performance.now(); };
+  const onTouch = (e: TouchEvent) => { touching = e.touches.length > 0; onMove(); };
+  const wheelLike = ['wheel', 'keydown', 'pointerdown'] as const;
+  const touchLike = ['touchstart', 'touchmove', 'touchend', 'touchcancel'] as const;
+  wheelLike.forEach((type) => window.addEventListener(type, onMove, { passive: true }));
+  touchLike.forEach((type) => window.addEventListener(type, onTouch, { passive: true }));
+
+  const stop = onFrame((time) => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastY) > 0.5) { down = y > lastY; lastY = y; still = time; return; }
+    if (!lenis || !moved || touching || time - still < 180) return;
+    moved = false;
+    const vh = window.innerHeight;
+    for (const el of document.querySelectorAll<HTMLElement>('[data-panel]')) {
+      const { top } = el.getBoundingClientRect();
+      // A sliver at the bottom can be the phone browser's own bar, so leave it.
+      if (top < 4 || top > vh - 90) continue;
+      lenis.scrollTo(y + (top < vh * (down ? 0.75 : 0.25) ? top : top - vh), { duration: 0.7 });
+      return;
+    }
+  });
+  return () => {
+    stop();
+    wheelLike.forEach((type) => window.removeEventListener(type, onMove));
+    touchLike.forEach((type) => window.removeEventListener(type, onTouch));
+  };
+}
+
 export function scrollToId(id: string) {
   const target = document.getElementById(id);
   if (!target) return;
@@ -40,7 +79,7 @@ export function scrollToId(id: string) {
 }
 
 /** Same condition as the phone layout in globals.css. */
-const PHONE = '(max-width: 799px), (max-width: 1100px) and (orientation: portrait)';
+const PHONE = '(max-width: 599px), (max-width: 1100px) and (orientation: portrait)';
 
 export type StageInfo = { vw: number; vh: number; small: boolean; resized: boolean };
 

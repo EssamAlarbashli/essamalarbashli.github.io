@@ -50,8 +50,9 @@ export const skills = {
 
 export const triangle = {
   show: true,
+  label: 'My work: website',
   title: 'Triangle Events',
-  summary: 'The Arabic and English website of a Saudi events company, with a private portal for its staff. I designed it in Figma and built it through to launch.',
+  summary: 'I designed and built this website for a Saudi events company. It’s in Arabic and English, with a private portal for the staff.',
   url: 'https://triangle.sa',
   urlLabel: 'Visit triangle.sa',
   steps: [
@@ -65,22 +66,24 @@ export const triangle = {
 
 export const hiking = {
   show: true,
+  label: 'My work: website',
   title: 'Hiking Seekers',
   url: 'https://hiking-seekers-web.vercel.app',
   urlLabel: 'Visit Hiking Seekers',
   hike: 'Akouker summit',
   climb: 900,
   steps: [
-    { title: 'Hiking Seekers', body: 'A trip booking site in English, French and Arabic for guided day hikes from Algiers.' },
+    { title: 'Hiking Seekers', body: 'I built this trip booking site for guided day hikes from Algiers. It’s in English, French and Arabic.' },
     { title: 'Pick a hike', body: 'A hike that’s too hard spoils the day, so distance, climb, time and price come first.' },
     { title: 'Send a request', body: 'Name, number, how many people. There is no account to make and nothing to pay online.', note: 'From the design file.' },
     { title: 'The team confirms', body: 'They see who still has to reply, with a WhatsApp message ready in the guest’s own language. When a trip is full, a waiting list opens.', note: 'From the design file, with sample data.' },
-    { title: 'Pay in cash on the day', body: 'That’s how the customers pay, so I built the booking around it. The site is live and I’m still adding to it.', note: 'An earlier version of the site was designed with Nihad Beniman.' },
+    { title: 'Pay in cash on the day', body: 'That’s how the customers pay, so I built the booking around it. The site is live and I’m still adding to it.', note: 'An earlier version of the site was designed with', credit: 'Nihad Benane' },
   ],
   stack: 'Next.js, TypeScript, Payload CMS, PostgreSQL, Playwright',
 };
 
 export const sites = {
+  label: 'My work: club websites',
   title: 'More websites, built with my club team.',
   body: 'Our student club runs its own events, and each one gets its own website. I led the development team, and these are four from the past year.',
   items: [
@@ -93,6 +96,7 @@ export const sites = {
 
 export const brand = {
   show: true,
+  label: 'My work: brand design',
   title: 'Brand design, down to the rules.',
   name: 'ADALYN Wellness Clinic',
   body: 'A brand guideline and business card for a doctor-led clinic in Algiers. It covers color, type, layout and tone of voice, in English, French and Arabic.',
@@ -123,6 +127,7 @@ export const brand = {
 
 export const game = {
   show: true,
+  label: 'My work: game',
   title: 'I’m making a horror game.',
   body: 'A short first-person game in Unity, set in a university at night. Sound attracts the monster, and light gives you away. It’s still in development.',
   rule: 'When the clock runs out, it finds you.',

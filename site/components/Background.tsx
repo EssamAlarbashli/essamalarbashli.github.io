@@ -2,7 +2,7 @@ import { background } from '@/content';
 
 export function Background() {
   return (
-    <section className="background">
+    <section className="background panel-screen" data-panel>
       <div className="lead">
         <h2>{background.title}</h2>
         <p>{background.body}</p>

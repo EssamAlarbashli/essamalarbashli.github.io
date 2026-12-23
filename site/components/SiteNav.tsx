@@ -10,11 +10,24 @@ export function SiteNav() {
 
   useEffect(() => {
     let shown = false;
+    let current: string | null = null;
     return onFrame(() => {
       const stage = document.getElementById('top');
       if (!stage || !ref.current) return;
       // The scene's own menu starts to move 5% of the way through (see BuildStage).
       const next = window.scrollY > (stage.offsetHeight - window.innerHeight) * 0.05;
+      const middle = window.innerHeight / 2;
+      const passed = (id: string) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < middle;
+      const ended = (document.getElementById('club')?.getBoundingClientRect().bottom ?? Infinity) < middle;
+      // The section after the club has no menu entry, so nothing is marked there.
+      const here = passed('contact') ? 'contact' : ended ? '' : passed('club') ? 'club' : passed('work') ? 'work' : '';
+      if (here !== current) {
+        current = here;
+        ref.current.querySelectorAll('nav a').forEach((a) => {
+          if (a.getAttribute('href') === `#${here}`) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      }
       if (next === shown) return;
       shown = next;
       ref.current.toggleAttribute('data-shown', next);
