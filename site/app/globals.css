@@ -31,10 +31,11 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
 
 /* ---------- site menu ---------- */
 .sitenav {
-  position: fixed; inset: 0 0 auto; z-index: 50; display: flex; justify-content: space-between; align-items: center;
-  padding: 10px var(--pad); color: #fff; mix-blend-mode: difference; font-weight: 550; font-size: 15px;
-  opacity: 0; transform: translateY(-100%); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+  position: fixed; z-index: 50; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center;
+  padding: 6px var(--pad); color: #fff; font-weight: 550; background: rgb(13 12 10 / 0.82); backdrop-filter: blur(14px);
+  opacity: 0; transform: translateY(-100%); transition: opacity 0.25s, transform 0.25s;
 }
+.sitenav > a { font-weight: 650; }
 .sitenav[data-shown] { opacity: 1; transform: none; }
 .sitenav nav { display: flex; gap: clamp(14px, 2.4vw, 34px); }
 .sitenav a { text-decoration: none; line-height: 44px; }
@@ -214,11 +215,11 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
 /* ---------- club ---------- */
 /* Every card is the same: the whole photo at one height, then the words. */
 .club, .club .pin { background: var(--paper); }
-.club .pin { display: flex; align-items: center; }
+.club .pin { display: flex; align-items: center; padding-top: 56px; }
 .club .lead { flex: none; width: clamp(290px, 38vw, 640px); padding: 0 4vw 0 var(--pad); }
 .club .lead p { margin-top: 20px; max-width: 32em; }
 .track { position: relative; display: flex; gap: clamp(36px, 6vw, 110px); padding-right: 10vw; will-change: transform; }
-.track li { flex: none; height: 80svh; border-radius: 22px; overflow: hidden; display: flex; background: #fff; will-change: transform; }
+.track li { flex: none; height: min(80svh, 100svh - 116px); border-radius: 22px; overflow: hidden; display: flex; background: #fff; will-change: transform; }
 .track li > img, .track li > video { flex: none; display: block; height: 100%; width: auto; object-fit: cover; }
 .words { width: clamp(240px, 23vw, 400px); display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 2.6vw, 44px); }
 .track h3 { font-size: clamp(28px, 2.9vw, 48px); line-height: 1.02; margin-bottom: 14px; }
@@ -229,11 +230,11 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
   .club .lead p { margin-top: 10px; font-size: 15px; }
   .track { gap: 32px; padding-left: var(--pad); width: max-content; }
   .track li { height: auto; flex-direction: column; }
-  .track li > img, .track li > video { height: 44svh; }
+  .track li > img, .track li > video { height: 41svh; }
   .words { flex: 1; width: 0; min-width: 100%; justify-content: flex-start; padding: 22px 22px 26px; }
   .track p { font-size: 15px; max-width: 74vw; }
 }
-@media (orientation: portrait) and (max-height: 720px) { .club .lead p { display: none; } }
+@media (orientation: portrait) and (max-height: 720px) { .club .lead p { display: none; } .track li > img, .track li > video { height: 31svh; } .club .pin { gap: 3svh; } .club .lead h2 { font-size: 30px; } }
 
 /* Each box wears its event's own colours and shapes, taken from the event's site and posters. */
 .words { position: relative; background: #fff; background-repeat: no-repeat; }
@@ -322,7 +323,7 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
   .triangle .captions { bottom: 4svh; }
   .triangle .caption { grid-template-columns: 1fr; gap: 10px; }
 
-  .hiking .captions { width: auto; right: var(--pad); top: 9svh; }
+  .hiking .captions { width: auto; right: var(--pad); top: max(11svh, 78px); }
   .hiking .caption p { margin-top: 10px; }
   .shots { left: var(--pad); width: auto; top: 40svh; bottom: 5svh; }
   .shot.phone { height: 100%; border-radius: 28px; border-width: 7px; }
@@ -344,6 +345,6 @@ h3 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -0.
 @media (max-width: 599px) { .pages { grid-template-columns: 1fr; } }
 @media (max-width: 799px) and (max-height: 720px) {
   .build .caption:last-child > p { display: none; }
-  .shot.phone:last-child { height: 74%; }
+  .shot.phone:last-child { height: 66%; }
 }
 @media (prefers-reduced-motion: reduce) { .columns > div { animation: none; } .sitenav, .publish { transition: none; } }

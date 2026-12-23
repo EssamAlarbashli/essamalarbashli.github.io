@@ -60,9 +60,9 @@ export function BuildStage() {
     const wire = shrink * (1 - smooth(range(p, 0.25, 0.32)));
     const tilt = smooth(range(p, 0.25, 0.35)) * (1 - smooth(range(p, 0.41, 0.49)));
     const spin = prefersReducedMotion() ? 0 : tilt;
-    const scale = lerp(1, small ? 0.5 : 0.58, shrink) * lerp(1, small ? 0.86 : 0.88, spin);
+    const scale = lerp(1, small ? 0.46 : 0.58, shrink) * lerp(1, small ? 0.86 : 0.88, spin);
     page.style.transform =
-      `translate3d(${small ? 0 : 18 * shrink}vw, ${small ? -21 * shrink : 0}svh, 0) scale(${scale}) ` +
+      `translate3d(${small ? 0 : 18 * shrink}vw, ${small ? -17 * shrink : 0}svh, 0) scale(${scale}) ` +
       `rotateX(${50 * spin}deg) rotateZ(${-24 * spin}deg)`;
     stage.style.setProperty('--shrink', String(shrink));
     stage.style.setProperty('--wire', String(wire));
