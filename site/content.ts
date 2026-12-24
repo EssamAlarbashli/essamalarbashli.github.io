@@ -5,7 +5,7 @@ export const person = {
   name: 'Essam Alarbashli',
   email: 'essamalarbashli@gmail.com',
   /** Digits only, with the country code. While it is empty, every contact button writes an email instead. */
-  whatsapp: '',
+  whatsapp: '966550077658',
   linkedin: 'https://www.linkedin.com/in/essam-alarbashli-902b47243/',
   github: 'https://github.com/EssamAlarbashli',
   behance: 'https://www.behance.net/essamhesham2',
