@@ -25,4 +25,4 @@ npm run publish:pages  # builds the site into the repository root, ready to comm
 - The idea of a pool as a portfolio comes from [kiabai.me](https://kiabai.me/). The code, the objects and the content here are my own.
 - Content rises into view with `AnimatedContent` from [React Bits](https://reactbits.dev/), under the license in `site/components/react-bits/`.
 
-My earlier portfolios are kept on the [`previous-version`](https://github.com/essamalarbashli/essamalarbashli.github.io/tree/previous-version) and [`old-portfolio`](https://github.com/essamalarbashli/essamalarbashli.github.io/tree/old-portfolio) branches.
+My earlier portfolios are kept on the [`previous-version`](https://github.com/EssamAlarbashli/essamalarbashli.github.io/tree/previous-version) and [`old-portfolio`](https://github.com/EssamAlarbashli/essamalarbashli.github.io/tree/old-portfolio) branches.

@@ -5,7 +5,7 @@ export const person = {
   name: 'Essam Alarbashli',
   email: 'essamalarbashli@gmail.com',
   linkedin: 'https://www.linkedin.com/in/essam-alarbashli-902b47243/',
-  github: 'https://github.com/essamalarbashli',
+  github: 'https://github.com/EssamAlarbashli',
   behance: 'https://www.behance.net/essamhesham2',
 };
 
