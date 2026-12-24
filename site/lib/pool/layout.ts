@@ -13,13 +13,13 @@ export function homeLayout(w: number, h: number, ids: readonly string[]): Layout
   spots[ids[0]] = { x: pool.x + corner * 1.75, y: pool.y + corner * 1.5, size: corner };
   spots[ids[ids.length - 1]] = { x: pool.x + pool.w - corner * 1.75, y: pool.y + corner * 1.5, size: corner };
   if (wide) {
-    const gap = Math.min((pool.w - size) / work.length, size * 3.05);
+    const gap = Math.min((pool.w - size * 0.6) / work.length, size * 3.05);
     work.forEach((id, i) => { spots[id] = { x: w / 2 + (i - (work.length - 1) / 2) * gap, y: end - size * 1.72, size }; });
   } else {
     const gap = pool.w / 3;
     work.forEach((id, i) => {
       const second = i > 2;
-      spots[id] = { x: w / 2 + (second ? i - 3.5 : i - 1) * gap, y: end - size * (second ? 1.75 : 4.75), size };
+      spots[id] = { x: w / 2 + (second ? i - 4 : i - 1) * gap, y: end - size * (second ? 1.75 : 4.75), size };
     });
   }
   return { pool, radius: wide ? 34 : 28, depth: Math.min(pool.w, pool.h) * (wide ? 0.34 : 0.42), spots, words: true };

@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
 import { card, person, ui } from '@/content';
+import { chatUrl } from '@/lib/contact';
 import { Pic } from './parts';
 
 /** A business card that swims up out of the bottle in the pool. It leans toward the pointer and has two sides. */
@@ -52,14 +53,14 @@ export function Card({ from, onClose }: { from: HTMLElement | null; onClose: () 
             <p>{card.back}</p>
             <div>
               <a href={`mailto:${person.email}`}>{person.email}</a>
-              <span><a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={person.github} target="_blank" rel="noreferrer">GitHub</a></span>
+              <span>{chatUrl() && <a href={chatUrl()!} target="_blank" rel="noreferrer">WhatsApp</a>}<a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={person.github} target="_blank" rel="noreferrer">GitHub</a></span>
             </div>
           </div>
         </div>
       </div>
       <div className="deck">
         <button onClick={() => setBack(!back)} aria-pressed={back}>{card.turn}</button>
-        <a className="more" href={`mailto:${person.email}`}>{card.write}</a>
+        <a className="more" href={chatUrl() ?? `mailto:${person.email}`}>{chatUrl() ? card.chat : card.write}</a>
         <button className="shut" onClick={() => leave()} aria-label={ui.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
       </div>
     </dialog>

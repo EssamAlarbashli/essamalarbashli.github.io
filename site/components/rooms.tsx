@@ -1,8 +1,9 @@
 'use client';
 
 import type { CSSProperties, ReactNode } from 'react';
-import { about, background, brand, club, contact, game, hiking, person, projects, sites, skills, triangle, ui } from '@/content';
+import { about, background, brand, business, businessWork, club, contact, game, hiking, invite, person, projects, sites, skills, triangle, ui } from '@/content';
 import { asset } from '@/lib/asset';
+import { chatUrl, previewUrl } from '@/lib/contact';
 import { Browser, Chapters, Climb, Clip, Dark, Journey, Pic, Rise, Tour, Visit, type Chapter } from './parts';
 
 type Go = (id: string | null) => void;
@@ -186,7 +187,7 @@ function Game({ go }: RoomProps) {
 }
 
 const ABOUT: Chapter[] = [{ id: 'me', label: 'Me' }, { id: 'tools', label: 'Tools' }, { id: 'events', label: 'Events' }, { id: 'before', label: 'Before code' }, { id: 'contact', label: 'Contact' }];
-function About() {
+function About({ go }: RoomProps) {
   return (
     <article className="page" style={{ '--tint': '#e0699b' } as CSSProperties}>
       <Chapters items={ABOUT} />
@@ -210,11 +211,109 @@ function About() {
       <section id="before">
         <Text title={background.title} body={background.body} />
         <Rise><ul className="jobs">{background.roles.map((r) => <li key={r.what}><span>{r.when}</span><div><h3>{r.what}</h3><p>{r.where}</p></div></li>)}</ul></Rise>
+        <p className="small made">{background.study}</p>
       </section>
       <section id="contact" className="ask">
         <h2>{contact.title}</h2><p className="lead">{contact.body}</p>
-        <a className="mail" href={`mailto:${person.email}`}>{person.email}</a>
-        <p className="links"><a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={person.github} target="_blank" rel="noreferrer">GitHub</a></p>
+        <Reach />
+      </section>
+      <a className="next" href={asset('/business/')} onClick={(e) => { e.preventDefault(); go('business'); }}>
+        <span>{invite.line}</span>
+        <strong>{invite.title}</strong>
+        <i aria-hidden="true" />
+        <Pic src="/img/float/business.webp" alt="" w={620} h={620} />
+      </a>
+    </article>
+  );
+}
+
+/** Every way to write to Essam. WhatsApp shows once its number is in content.ts. */
+const Reach = () => (
+  <>
+    <a className="mail" href={`mailto:${person.email}`}>{person.email}</a>
+    <p className="links">
+      {chatUrl() ? <a href={chatUrl()!} target="_blank" rel="noreferrer">WhatsApp</a> : <Waiting inline>WhatsApp number</Waiting>}
+      <a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={person.github} target="_blank" rel="noreferrer">GitHub</a>
+    </p>
+  </>
+);
+
+/** Marks a missing fact in a private preview (NEXT_PUBLIC_DRAFT=1). The live site shows nothing in its place. */
+const Waiting = ({ children, inline }: { children: ReactNode; inline?: boolean }) =>
+  process.env.NEXT_PUBLIC_DRAFT ? <span className="waiting" data-inline={inline || undefined}>Waiting for: {children}</span> : null;
+
+type Words = (typeof business)['en' | 'ar'];
+const Ask = ({ t }: { t: Words }) => <a className="visit ask-now" href={previewUrl(t)}>{t.cta}</a>;
+
+const SAMPLE = process.env.NEXT_PUBLIC_SAMPLE_URL ?? asset('/sample/metal-shop/');
+const chaptersOf = (t: Words): Chapter[] => Object.entries(t.chapters).map(([id, label]) => ({ id, label }));
+const CHAPTERS = { en: chaptersOf(business.en), ar: chaptersOf(business.ar) };
+
+function Business({ go, lang }: RoomProps & { lang: 'en' | 'ar' }) {
+  const t = business[lang], { offer, quote, sample } = t, pics = businessWork;
+  return (
+    <article className="page business" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} style={{ '--tint': '#2f6bff' } as CSSProperties}>
+      <Chapters items={CHAPTERS[lang]} />
+      <header className="intro first">
+        <a className="tongue" lang={t.other.lang} hrefLang={t.other.lang} href={asset(lang === 'ar' ? '/business/' : '/business/ar/')} onClick={(e) => { e.preventDefault(); go(t.other.room); }}>{t.other.label}</a>
+        <h1>{t.title}</h1>
+        <p className="lead">{t.lead}</p>
+        <div className="begin"><Ask t={t} /><span className="small">{t.reply}</span></div>
+      </header>
+      {t.work.map((w) => {
+        const arabic = lang === 'ar' && w.id === 'triangle';
+        return (
+          <section id={w.id} key={w.id} className="site">
+            <Browser src={arabic ? pics.triangle.imageAr : pics[w.id].image} alt={w.alt} w={pics[w.id].width} h={arabic ? pics.triangle.heightAr : pics[w.id].height} />
+            <Rise className="job">
+              <p className="small">{w.kind}</p>
+              <h2>{w.name}</h2>
+              <p className="lead">{w.line}</p>
+              <dl>{(['need', 'built', 'does'] as const).map((k) => <div key={k}><dt>{t.labels[k]}</dt><dd>{w[k]}</dd></div>)}</dl>
+              <Visit href={pics[w.id].url}>{w.visit}</Visit>
+            </Rise>
+            {w.id === 'triangle' && (quote
+              ? <Rise><figure className="quote"><blockquote>{quote.text}</blockquote><figcaption><b>{quote.name}</b>, {quote.role}</figcaption></figure></Rise>
+              : <Waiting>a short quote from Triangle, with a name and job title</Waiting>)}
+            {w.id === 'triangle' && t.events && <Rise><p className="lead events">{t.events}</p></Rise>}
+          </section>
+        );
+      })}
+      <section id="sample" className="site">
+        <div className="sampled"><Browser src={lang === 'ar' ? pics.sample.imageAr : pics.sample.image} alt={sample.alt} w={pics.sample.width} h={pics.sample.height} /><b>{sample.badge}</b></div>
+        <Story title={sample.title} body={sample.body}><Visit href={lang === 'ar' ? `${SAMPLE}#ar` : SAMPLE}>{sample.link}</Visit></Story>
+        <Rise className="workshop">
+          <Pic src={pics.zino.image} alt={sample.zino.alt} w={pics.zino.width} h={pics.zino.height} />
+          <div><h3>{sample.zino.title}</h3><p>{sample.zino.body}</p></div>
+        </Rise>
+      </section>
+      <section id="offer">
+        <Rise className="words"><h2>{offer.title}</h2></Rise>
+        <Rise className="offer">
+          <div>
+            <h3>{offer.name}</h3>
+            {offer.price ? <p className="price"><span>{offer.from}</span> {offer.price}</p> : <Waiting>your starting price</Waiting>}
+            <Ask t={t} />
+          </div>
+          <ul>{offer.items.map((x) => <li key={x}>{x}</li>)}</ul>
+        </Rise>
+        <Rise><ul className="promises">{offer.promises.map((x) => <li key={x.title}><h3>{x.title}</h3><p>{x.body}</p></li>)}</ul></Rise>
+        <Rise className="words how"><h2>{offer.how}</h2></Rise>
+        <Rise><ol className="steps">{offer.steps.map((x) => <li key={x.title}><h3>{x.title}</h3><p>{x.body}</p></li>)}</ol></Rise>
+      </section>
+      <section id="who" className="me">
+        <div><h2>{t.me.title}</h2><p>{t.me.body}</p><p>{t.me.more}</p></div>
+        <div className="well"><Pic src={pics.me.image} alt={t.me.photo} w={pics.me.width} h={pics.me.height} /></div>
+      </section>
+      <section id="start">
+        <div className="next start">
+          <strong>{t.end.title}</strong>
+          <span>{t.end.body} {t.reply}</span>
+          <Ask t={t} />
+          <i aria-hidden="true" />
+          <Pic src="/img/float/business.webp" alt="" w={620} h={620} />
+        </div>
+        <Reach />
       </section>
     </article>
   );
@@ -222,6 +321,8 @@ function About() {
 
 export const ROOMS: Record<string, (p: RoomProps) => ReactNode> = {
   about: About,
+  business: (p) => <Business {...p} lang="en" />,
+  'business-ar': (p) => <Business {...p} lang="ar" />,
   'triangle-events': Triangle,
   'hiking-seekers': Hiking,
   'club-websites': Sites,

@@ -1,16 +1,16 @@
-import { about, card, club, person, projects, skills } from '@/content';
+import { about, business, card, club, person, projects, skills } from '@/content';
 
 /** The address of the live site. Everything search engines read is built from this one line. */
 export const SITE = 'https://essamalarbashli.github.io/';
 export const SHARE = `${SITE}img/pool-preview.jpg`;
 
 export const description =
-  'Essam Alarbashli is a full-stack developer and UI/UX designer in Algiers. Websites with admin panels, designed in Figma and built with React and Next.js, in English and Arabic.';
+  'Essam Alarbashli is a freelance full-stack developer and UI/UX designer based in Algiers. Websites that bring local businesses more customers, in Arabic, English and French.';
 
 /** The browser tab and the search result use the same title. */
 export const titleOf = (room: string | null) => {
   if (!room) return `${person.name} | ${card.role}`;
-  const title = room === 'about' ? 'About' : projects.find((p) => p.slug === room)?.title;
+  const title = room === 'about' ? 'About' : room === 'business' ? 'Websites for businesses' : room === 'business-ar' ? 'مواقع للشركات والأنشطة التجارية' : projects.find((p) => p.slug === room)?.title;
   return title ? `${title} | ${person.name}` : person.name;
 };
 
@@ -29,7 +29,19 @@ export const personData = {
     { '@type': 'CollegeOrUniversity', name: 'Numidia Institute of Technology' },
     { '@type': 'Organization', name: 'NIT Computer Society', description: club.body },
   ],
-  knowsLanguage: ['ar', 'en'],
+  knowsLanguage: ['ar', 'en', 'fr'],
   knowsAbout: skills.groups.slice(0, 3).flatMap((g) => g.items),
   sameAs: [person.linkedin, person.github, person.behance],
+};
+
+/** The service on the business page. The price is added once it is set in content.ts. */
+export const serviceData = {
+  '@type': 'Service',
+  '@id': `${SITE}business/#service`,
+  name: business.en.offer.name,
+  serviceType: 'Website design and development',
+  description: business.en.about,
+  url: `${SITE}business/`,
+  provider: { '@id': personData['@id'] },
+  availableLanguage: ['ar', 'en', 'fr'],
 };

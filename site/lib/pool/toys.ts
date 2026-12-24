@@ -362,9 +362,41 @@ function bottle(): Toy {
   return { group };
 }
 
+/** For businesses: a small shop with its lights on. */
+function shop(): Toy {
+  const { group, inner } = lean(1.16, 0.16);
+  inner.scale.setScalar(0.92);
+  const wall = plastic('#fff4e0', 0.6, { clearcoat: 0.15 }), frame = plastic('#2b2a5e', 0.4), brass = new THREE.MeshStandardMaterial({ color: '#e0b45c', metalness: 0.8, roughness: 0.3 });
+  const light = new THREE.MeshBasicMaterial({ color: '#ffd98a', toneMapped: false });
+  add(inner, new RoundedBoxGeometry(1.62, 1.34, 0.72, 5, 0.05), wall, 0, -0.1, 0);
+  add(inner, new RoundedBoxGeometry(1.76, 0.12, 0.86, 4, 0.04), frame, 0, 0.62, 0);
+  add(inner, new RoundedBoxGeometry(1.8, 0.1, 1.0, 4, 0.03), matte('#c9c2d6'), 0, -0.8, 0.08);
+  // The window, with things to sell in it.
+  add(inner, new RoundedBoxGeometry(0.88, 0.7, 0.06, 4, 0.02), frame, -0.28, -0.26, 0.37);
+  add(inner, new THREE.PlaneGeometry(0.78, 0.6), light, -0.28, -0.26, 0.405).castShadow = false;
+  ([['#ff4f2e', -0.52, 0.2], ['#2f6bff', -0.28, 0.3], ['#3f9a62', -0.04, 0.16]] as const).forEach(([color, x, h]) => add(inner, new RoundedBoxGeometry(0.15, h, 0.08, 4, 0.025), plastic(color), x, -0.54 + h / 2, 0.44));
+  // The door.
+  add(inner, new RoundedBoxGeometry(0.42, 0.92, 0.06, 4, 0.02), frame, 0.5, -0.32, 0.37);
+  add(inner, new THREE.PlaneGeometry(0.28, 0.42), light, 0.5, -0.14, 0.405).castShadow = false;
+  add(inner, new THREE.SphereGeometry(0.035, 16, 12), brass, 0.36, -0.42, 0.42);
+  // A striped awning, each stripe ending in a round edge.
+  const awning = new THREE.Group();
+  awning.position.set(0, 0.52, 0.34);
+  awning.rotation.x = 1.02;
+  for (let i = 0; i < 8; i++) {
+    const cloth = plastic(i % 2 ? '#fffdf8' : '#ff4f2e', 0.55, { clearcoat: 0.1 }), x = (i - 3.5) * 0.222;
+    add(awning, new THREE.BoxGeometry(0.222, 0.045, 0.36), cloth, x, 0, 0.18);
+    const edge = add(awning, new THREE.CylinderGeometry(0.111, 0.111, 0.045, 24), cloth, x, 0, 0.36);
+    edge.scale.z = 0.8;
+  }
+  inner.add(awning);
+  return { group, tick: (t, night) => light.color.set('#ffd98a').multiplyScalar(0.92 + night * 0.12 + Math.sin(t * 1.7) * 0.03) };
+}
+
 export function makeToys(img: (name: string) => string): Record<string, Toy> {
   return {
     about: essam(),
+    business: shop(),
     'triangle-events': stage(img('/img/wall/triangle-logo.webp')),
     'hiking-seekers': rucksack(img('/img/wall/hiking-patch.webp')),
     'club-websites': monitor(['arena', 'jammy', 'elevate', 'ignite'].map((n) => img(`/img/wall/${n}.webp`))),

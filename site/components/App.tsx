@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { card as cardWords, floating, hello, person, ui } from '@/content';
+import { business, card as cardWords, clientLane, floating, hello, person, ui } from '@/content';
 import { titleOf } from '@/lib/seo';
 import { asset } from '@/lib/asset';
 import { homeLayout, homeWords, laneLayout } from '@/lib/pool/layout';
@@ -10,15 +10,19 @@ import { Card } from './Card';
 import { ROOMS } from './rooms';
 
 const IDS = floating.map((f) => f.id);
+/** Business owners see client work in the water, and nothing else. */
+const forOwners = (room: string | null) => !!room?.startsWith('business');
+const laneOf = (room: string) => (forOwners(room) ? IDS.filter((id) => clientLane.includes(id)) : IDS);
 const BASE = `${asset('')}/`;
 
 // A preview that is not served from its own address keeps the page in the hash instead.
 const HASHED = BASE.startsWith('.');
-const pathOf = (room: string | null) => (HASHED ? `#${room ?? ''}` : !room ? BASE : room === 'contact' ? `${BASE}#contact` : room === 'about' ? `${BASE}about/` : `${BASE}work/${room}/`);
+const pathOf = (room: string | null) => (HASHED ? `#${room ?? ''}` : !room ? BASE : room === 'contact' ? `${BASE}#contact` : room === 'about' || forOwners(room) ? `${BASE}${room!.replace('-', '/')}/` : `${BASE}work/${room}/`);
 const roomAt = ({ pathname, hash }: Location) => {
   const slug = /work\/([\w-]+)/.exec(pathname)?.[1];
   if (slug && ROOMS[slug]) return slug;
-  if (/\/about\/?$/.test(pathname)) return 'about';
+  const page = /\/(about|business(?:\/ar)?)\/?$/.exec(pathname)?.[1];
+  if (page) return page.replace('/', '-');
   if (ROOMS[hash.slice(1)]) return hash.slice(1);
   return hash === '#club' ? 'about' : null;
 };
@@ -99,8 +103,8 @@ export function App({ initial = null }: { initial?: string | null }) {
         const w = innerWidth, h = innerHeight;
         const home = homeLayout(w, h, IDS);
         if (how !== 'swim') p.resize(w, h);
-        p.arrange(now.current ? laneLayout(w, h, IDS, now.current) : home, how);
-        if (how !== 'swim') p.write(homeWords(w, h, home.pool, hello.title, hello.lines, font), home.depth, font);
+        p.arrange(now.current ? laneLayout(w, h, laneOf(now.current), forOwners(now.current) ? 'business' : now.current) : home, how);
+        if (how !== 'swim') p.write(homeWords(w, h, home.pool, hello.title, w > h * 1.02 ? hello.lines : hello.tall, font), home.depth, font);
       };
       const swim = () => lay('swim'), jump = () => lay('jump');
       lay('drop');
@@ -144,7 +148,8 @@ export function App({ initial = null }: { initial?: string | null }) {
 
       <header>
         <a className="name" href={pathOf(null)} onClick={(e) => { e.preventDefault(); open(null); }}>{person.name}</a>
-        {room && <a className="back" href={pathOf(null)} onClick={(e) => { e.preventDefault(); open(null); }}><i aria-hidden="true">←</i> {ui.back}</a>}
+        {room && <a className="back" href={pathOf(null)} onClick={(e) => { e.preventDefault(); open(null); }}><i aria-hidden="true">←</i> {room === 'business-ar' ? business.ar.back : ui.back}</a>}
+        {!room && <a className="door" href={pathOf('business')} onClick={(e) => { e.preventDefault(); open('business'); }}>{floating[1].label}</a>}
         <button className="theme" role="switch" aria-checked={night} aria-label="Night mode" onClick={flip}>
           <span aria-hidden="true">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" /><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
@@ -154,10 +159,10 @@ export function App({ initial = null }: { initial?: string | null }) {
       </header>
 
       <nav className="labels" aria-label="Pages">
-        {floating.map(({ id, label }) => (
+        {floating.filter(({ id }) => !room || laneOf(room).includes(id)).map(({ id, label }) => (
           <a
             key={id} href={pathOf(id)} ref={(el) => { labels.current[id] = el; }}
-            data-hover={hover === id ? '' : undefined} aria-current={room === id ? 'page' : undefined}
+            data-hover={hover === id ? '' : undefined} aria-current={(forOwners(room) ? 'business' : room) === id ? 'page' : undefined}
             onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(id); }} onFocus={() => pool.current?.point(id)} onBlur={() => pool.current?.point(null)}
             onPointerEnter={() => pool.current?.point(id)} onPointerLeave={() => pool.current?.point(null)}
           >
@@ -169,7 +174,7 @@ export function App({ initial = null }: { initial?: string | null }) {
       {!room && (
         <div className="sr">
           <h1>{person.name}. {hello.lines.join(' ')}</h1>
-          <p>{cardWords.role} in {cardWords.place}. {cardWords.back}</p>
+          <p>{cardWords.role} in {cardWords.place}. {cardWords.back} {business.en.offer.name}: {business.en.lead}</p>
         </div>
       )}
       {Room && (

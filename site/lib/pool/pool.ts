@@ -182,6 +182,8 @@ export class Pool {
   }
   private home(f: Floater) {
     const s = this.layout.spots[f.id];
+    // An object this layout leaves out shrinks away where it is.
+    if (!s) return { x: f.x, z: f.z, size: 0 };
     return { x: (s.x - this.width / 2) / PX, z: (s.y - this.height / 2) / PX, size: s.size / PX };
   }
   private box(): Box {
@@ -234,7 +236,7 @@ export class Pool {
     const at = (e: PointerEvent) => ({ x: (e.clientX - this.width / 2) / PX, z: (e.clientY - this.height / 2) / PX });
     const find = (x: number, z: number) => {
       let best: Floater | null = null, near = 1.12;
-      this.floaters.forEach((f) => { const d = Math.hypot(f.x - x, f.z - z) / f.size; if (f.wet && d < near) { near = d; best = f; } });
+      this.floaters.forEach((f) => { const d = Math.hypot(f.x - x, f.z - z) / f.size; if (f.wet && f.size > 0.03 && d < near) { near = d; best = f; } });
       return best as Floater | null;
     };
     const hover = (f: Floater | null) => {
@@ -398,7 +400,7 @@ export class Pool {
     const all = this.floaters;
     for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
       const a = all[i], b = all[j];
-      if (!a.wet || !b.wet || this.shift < 1) continue;
+      if (!a.wet || !b.wet || this.shift < 1 || Math.min(a.size, b.size) < 0.03) continue;
       const dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz) || 1e-4, gap = (a.size + b.size) * 0.86 - d;
       if (gap <= 0) continue;
       const nx = dx / d, nz = dz / d;
@@ -415,7 +417,7 @@ export class Pool {
 
   private pose(f: Floater, t: number) {
     const sway = this.o.calm ? 0 : 1, g = f.group;
-    g.visible = f.y < 13.5;
+    g.visible = this.shown(f);
     g.position.set(f.x, f.y + Math.sin(t * 1.5 + f.phase) * 0.025 * sway + f.hover * 0.12, f.z);
     g.rotation.set(
       Math.sin(t * 1.1 + f.phase) * 0.05 * sway + clamp(f.vz * 0.10, -0.35, 0.35),
@@ -425,8 +427,9 @@ export class Pool {
     );
     g.scale.setScalar(f.size * (1 + f.hover * 0.07));
     f.tick?.(t, this.night);
-    this.o.place(f.id, f.x * PX + this.width / 2, f.z * PX + this.height / 2, f.size * PX, f.wet ? 1 : 0);
+    this.o.place(f.id, f.x * PX + this.width / 2, f.z * PX + this.height / 2, f.size * PX, f.wet && f.size > 0.03 ? 1 : 0);
   }
+  private shown(f: Floater) { return f.y < 13.5 && f.size > 0.01; }
 
   draw() {
     const { renderer: r, scene, water } = this, n = smooth(this.night);
@@ -438,9 +441,9 @@ export class Pool {
     scene.environment = null;
     r.shadowMap.autoUpdate = false;
     // High in the air an object is far from the water, so its shadow is not there yet.
-    this.floaters.forEach((f) => { f.group.visible = f.y < 3; });
+    this.floaters.forEach((f) => { f.group.visible = f.y < 3 && this.shown(f); });
     r.render(scene, this.above);
-    this.floaters.forEach((f) => { f.group.visible = f.y < 13.5; });
+    this.floaters.forEach((f) => { f.group.visible = this.shown(f); });
     r.shadowMap.autoUpdate = true;
     scene.overrideMaterial = null;
     scene.environment = env;

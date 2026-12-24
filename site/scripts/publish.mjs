@@ -15,7 +15,7 @@ if (!existsSync(join(root, '.nojekyll'))) throw new Error(`${root} is not the pu
 execSync('npm run build', { cwd: site, stdio: 'inherit' });
 
 // Old build files have new names each time, so clear them first.
-for (const name of ['_next', 'img', 'work', 'about']) rmSync(join(root, name), { recursive: true, force: true });
+for (const name of ['_next', 'img', 'work', 'about', 'business', 'sample']) rmSync(join(root, name), { recursive: true, force: true });
 for (const name of readdirSync(out)) {
   if (name === '404' || name.startsWith('_not-found')) continue;
   // The .txt files only serve client-side navigation, which this site does not use.

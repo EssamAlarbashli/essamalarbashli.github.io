@@ -4,6 +4,8 @@
 export const person = {
   name: 'Essam Alarbashli',
   email: 'essamalarbashli@gmail.com',
+  /** Digits only, with the country code. While it is empty, every contact button writes an email instead. */
+  whatsapp: '',
   linkedin: 'https://www.linkedin.com/in/essam-alarbashli-902b47243/',
   github: 'https://github.com/EssamAlarbashli',
   behance: 'https://www.behance.net/essamhesham2',
@@ -12,12 +14,15 @@ export const person = {
 /** Laid in small tiles on the floor of the pool. */
 export const hello = {
   title: 'Hi, I’m Essam.',
-  lines: ['I design and build websites', 'your team can run.'],
+  lines: ['I build websites that bring', 'local businesses more customers.'],
+  /** A tall screen has less room across. */
+  tall: ['I build websites that', 'bring local businesses', 'more customers.'],
 };
 
 /** Everything that floats in the pool, in the order it lines up beside an open page. */
 export const floating = [
   { id: 'about', label: 'About me' },
+  { id: 'business', label: 'For businesses' },
   { id: 'triangle-events', label: 'Triangle Events' },
   { id: 'hiking-seekers', label: 'Hiking Seekers' },
   { id: 'club-websites', label: 'Club websites' },
@@ -25,6 +30,9 @@ export const floating = [
   { id: 'horror-game', label: 'Horror game' },
   { id: 'contact', label: 'Say hi' },
 ] as const;
+
+/** What stays in the water beside the business page. */
+export const clientLane = ['business', 'triangle-events', 'hiking-seekers', 'contact'];
 
 /** `about` is the text Google shows under the page's title. */
 export const projects = [
@@ -40,16 +48,17 @@ export const ui = { back: 'Back to the pool', next: 'Swim to', close: 'Close', d
 /** The card that comes out of the pool when you pick the bottle. */
 export const card = {
   role: 'Full-stack developer and UI/UX designer',
-  place: 'Algiers',
-  back: 'Open to remote internships and freelance projects, in Arabic or English.',
+  place: 'Based in Algiers, working anywhere',
+  back: 'I take on website projects for businesses, in English, Arabic and French.',
   turn: 'Turn it over',
   write: 'Email me',
+  chat: 'WhatsApp me',
 };
 
 export const about = {
   title: 'I’m Essam.',
   lead: 'I draw the screens, write the code behind them, and leave the people who own the site with a panel they can run themselves.',
-  body: 'I’m a full-stack developer and UI/UX designer in Algiers, working in English and Arabic. I study Computer Science and AI at Numidia Institute of Technology, and finish in 2028.',
+  body: 'I’m a freelance developer and UI/UX designer. I’m based in Algiers and work with clients in Saudi Arabia, Algeria and anywhere else. I speak Arabic and English, and basic French.',
   image: '/img/arc26_03.webp',
   alt: 'Essam filming with a handheld camera from the audience seats at ARC’26',
 };
@@ -198,9 +207,157 @@ export const background = {
     { when: '2024', what: 'Accreditation Supervisor, Epic Saudi', where: 'Formula SAL GT, Jeddah' },
     { when: '2022', what: 'Accreditation Agent, Sela', where: 'Jeddah Season' },
   ],
+  study: 'Alongside client work I study Computer Science and AI at Numidia Institute of Technology, until 2028.',
 };
 
 export const contact = {
   title: 'Have something to build?',
-  body: 'I’m open to remote internships and freelance projects, in Arabic or English.',
+  body: 'I take on website projects for businesses, in English, Arabic and French.',
 };
+
+/** What both language versions of the business page share. */
+export const businessWork = {
+  triangle: { image: '/img/tri-long.webp', imageAr: '/img/tri-long-ar.webp', width: 1279, height: 3948, heightAr: 2379, url: 'https://triangle.sa' },
+  hiking: { image: '/img/hs-long.webp', width: 1536, height: 1460, url: 'https://hiking-seekers-web.vercel.app' },
+  sample: { image: '/img/sample-shop.webp', imageAr: '/img/sample-shop-ar.webp', width: 1440, height: 2120 },
+  me: { image: '/img/essam.webp', width: 900, height: 900 },
+  zino: { image: '/img/zino-cover.webp', width: 1600, height: 900 },
+};
+
+/** The page for business owners, in two languages. Leave technology names out of it. */
+const businessEn = {
+  room: 'business', back: 'Back to the pool', other: { room: 'business-ar', label: 'العربية', lang: 'ar' },
+  title: 'I build websites that bring local businesses more customers.',
+  lead: 'More quote requests, fewer phone calls, and no developer needed for small changes. You see a preview before you pay anything.',
+  about: 'Freelance websites for businesses, by Essam Alarbashli. More quote requests, in English, Arabic and French, with a free preview before you pay.',
+  reply: 'I reply within one working day.',
+  cta: 'Ask for a free preview',
+  message: 'Hi Essam, I’d like a free preview of a website for my business.',
+  subject: 'A free preview for my business',
+  labels: { need: 'What they needed', built: 'What I built', does: 'What it does for them' },
+  chapters: { triangle: 'Triangle', hiking: 'Hiking', sample: 'Metal', offer: 'Package', who: 'About me', start: 'Start' },
+  events: '',
+  work: [
+    {
+      id: 'triangle' as const, name: 'Triangle Events', kind: 'Freelance client work',
+      line: 'Triangle Events, a Saudi events company, hired me to design and build their website.',
+      need: 'A website that works equally well in Arabic and English, and that their own staff can keep up to date.',
+      built: 'The design and the full website in both languages, with a private page where staff make changes.',
+      does: 'Customers can request a consultation in either language. Staff update the site themselves.',
+      alt: 'The Triangle Events home page', visit: 'Visit triangle.sa',
+    },
+    {
+      id: 'hiking' as const, name: 'Hiking Seekers', kind: 'Freelance client work',
+      line: 'Hiking Seekers runs guided day hikes from Algiers, and hired me to build their booking site.',
+      need: 'A way for people to choose a hike and ask for a place, when customers pay in cash on the day.',
+      built: 'A booking site in English, French and Arabic, with a page where the team handles requests.',
+      does: 'Guests ask for a place with no account and no card. The team confirms on WhatsApp, and a full trip opens a waiting list.',
+      alt: 'The Hiking Seekers home page and its list of hikes', visit: 'Visit Hiking Seekers',
+    },
+  ],
+  /** Triangle's own words. The section stays off the site until there is a real quote here. */
+  quote: null as { text: string; name: string; role: string } | null,
+  sample: {
+    badge: 'Sample, not a client',
+    title: 'For metal shops: get quote requests with the drawing attached',
+    body: 'I build websites for metal, welding and machine shops. In this sample, customers choose a piece, set its size and color, add a drawing or a photo, and send you everything you need to give a price.',
+    alt: 'Derbouz, a sample metal shop website, with a wrought-iron gate behind the shop’s name', link: 'Try the sample shop',
+    zino: { title: 'I’ve designed for a workshop before', body: 'For Zino Services Auto, a car workshop, I designed the logo and the full brand. That was brand design, not a website.', alt: 'Cover of the Zino Services Auto brand guidelines, with the logo on black' },
+  },
+  offer: {
+    title: 'One package, everything in it',
+    name: 'Your business website',
+    /** For example '$400'. The line stays off the site while it is empty. */
+    price: '',
+    from: 'Starting at',
+    items: ['A website that shows your services and your past work', 'A quote form that accepts drawings and photos', 'Made for phones as well as computers', 'English, Arabic or French', 'Hosting, support and small changes every month'],
+    promises: [
+      { title: 'You own your domain', body: 'It’s registered in your name.' },
+      { title: 'You can leave when you want', body: 'And you take your domain with you.' },
+      { title: 'You deal with me directly', body: 'From the first message to the launch, and after it.' },
+    ],
+    how: 'How it works',
+    steps: [
+      { title: 'Free preview', body: 'You send me your services and a few photos. I make a preview for you to look at.' },
+      { title: 'Half upfront', body: 'If you like it, you pay half. If you don’t, you owe nothing.' },
+      { title: 'I build it', body: 'I build the full site, and you check it.' },
+      { title: 'The rest, then launch', body: 'You pay the other half and your site goes live. Monthly support starts from there.' },
+    ],
+  },
+  me: {
+    title: 'Who I am',
+    body: 'I’m Essam Alarbashli, a freelance developer and designer. I’m based in Algiers and work with clients in Saudi Arabia, Algeria and anywhere else.',
+    photo: 'Essam Alarbashli',
+    more: 'I speak Arabic and English, and basic French. I’m also studying Computer Science and AI, until 2028.',
+  },
+  end: { title: 'See your website before you pay for it.', body: 'Tell me your business name and what you do.' },
+};
+
+const businessAr: typeof businessEn = {
+  room: 'business-ar', back: 'العودة إلى المسبح', other: { room: 'business', label: 'English', lang: 'en' },
+  title: 'أصمم مواقع تجلب لنشاطك عملاء أكثر.',
+  lead: 'طلبات أسعار أكثر، ومكالمات أقل، وتعديلات بسيطة لا تحتاج فيها إلى مبرمج. ترى معاينة لموقعك قبل أن تدفع أي شيء.',
+  about: 'مواقع للشركات والأنشطة التجارية من تصميم وتطوير Essam Alarbashli، بالعربية والإنجليزية والفرنسية، مع معاينة مجانية قبل الدفع.',
+  reply: 'أرد خلال يوم عمل واحد.',
+  cta: 'اطلب معاينة مجانية',
+  message: 'مرحباً عصام، أريد معاينة مجانية لموقع خاص بنشاطي.',
+  subject: 'معاينة مجانية لموقعي',
+  labels: { need: 'ما احتاجوه', built: 'ما أنجزته', does: 'ما يقدمه لهم الموقع' },
+  chapters: { triangle: 'Triangle', hiking: 'Hiking', sample: 'الورش', offer: 'الباقة', who: 'من أنا', start: 'ابدأ' },
+  events: 'قبل البرمجة عملت في تنظيم الفعاليات في السعودية: موسم الدرعية في الرياض، ومهرجان البحر الأحمر السينمائي وموسم جدة في جدة.',
+  work: [
+    {
+      id: 'triangle', name: 'Triangle Events', kind: 'عمل حر لعميل',
+      line: 'اختارتني Triangle Events، وهي شركة فعاليات سعودية، لتصميم موقعها وتطويره.',
+      need: 'موقع يعمل بالجودة نفسها بالعربية والإنجليزية، ويستطيع موظفوهم تحديثه بأنفسهم.',
+      built: 'التصميم والموقع كاملاً باللغتين، مع صفحة خاصة يعدّل منها الموظفون المحتوى.',
+      does: 'يطلب العملاء استشارة بأي من اللغتين، ويحدّث الموظفون الموقع بأنفسهم.',
+      alt: 'الصفحة الرئيسية لموقع Triangle Events بالعربية', visit: 'زيارة triangle.sa',
+    },
+    {
+      id: 'hiking', name: 'Hiking Seekers', kind: 'عمل حر لعميل',
+      line: 'تنظم Hiking Seekers رحلات مشي يومية انطلاقاً من مدينة الجزائر، واختارتني لبناء موقع الحجز.',
+      need: 'طريقة يختار بها الناس رحلة ويطلبون مكاناً فيها، مع الدفع نقداً يوم الرحلة.',
+      built: 'موقع حجز بالإنجليزية والفرنسية والعربية، مع صفحة يتابع منها الفريق الطلبات.',
+      does: 'يطلب الزائر مكانه دون حساب ودون بطاقة. يؤكد الفريق عبر واتساب، وإذا امتلأت الرحلة تُفتح قائمة انتظار.',
+      alt: 'الصفحة الرئيسية لموقع Hiking Seekers وقائمة الرحلات', visit: 'زيارة Hiking Seekers',
+    },
+  ],
+  quote: null,
+  sample: {
+    badge: 'نموذج، وليس عميلاً',
+    title: 'لورش المعادن: طلبات أسعار تصلك ومعها الرسم',
+    body: 'أبني مواقع لورش الحدادة واللحام والخراطة. في هذا النموذج يختار العميل القطعة، ويحدد المقاس واللون، ويرفق رسماً أو صورة، فيصلك كل ما تحتاجه لتحديد السعر.',
+    alt: 'موقع دربوز، ورشة معادن نموذجية، وفيه بوابة حديد خلف اسم الورشة', link: 'جرّب الورشة النموذجية',
+    zino: { title: 'سبق أن صممت لورشة', body: 'صممت الشعار والهوية الكاملة لورشة السيارات Zino Services Auto. كان ذلك تصميم هوية، وليس موقعاً.', alt: 'غلاف دليل هوية Zino Services Auto والشعار على خلفية سوداء' },
+  },
+  offer: {
+    title: 'باقة واحدة فيها كل شيء',
+    name: 'موقع لنشاطك',
+    price: '',
+    from: 'ابتداءً من',
+    items: ['موقع يعرض خدماتك وأعمالك السابقة', 'نموذج طلب سعر يقبل الرسومات والصور', 'مصمم للجوال والكمبيوتر', 'بالعربية أو الإنجليزية أو الفرنسية', 'استضافة ودعم وتعديلات بسيطة كل شهر'],
+    promises: [
+      { title: 'النطاق ملكك', body: 'يُسجَّل باسمك.' },
+      { title: 'تغادر متى شئت', body: 'وتأخذ نطاقك معك.' },
+      { title: 'تتعامل معي مباشرة', body: 'من أول رسالة حتى الإطلاق وما بعده.' },
+    ],
+    how: 'كيف نعمل',
+    steps: [
+      { title: 'معاينة مجانية', body: 'ترسل لي خدماتك وبعض الصور، وأجهز لك معاينة تطّلع عليها.' },
+      { title: 'النصف مقدماً', body: 'إذا أعجبتك تدفع النصف، وإذا لم تعجبك فلا شيء عليك.' },
+      { title: 'أبني الموقع', body: 'أبني الموقع كاملاً، ثم تراجعه أنت.' },
+      { title: 'الباقي ثم الإطلاق', body: 'تدفع النصف الآخر ويُنشر موقعك، ثم يبدأ الدعم الشهري.' },
+    ],
+  },
+  me: {
+    title: 'من أنا',
+    body: 'أنا عصام (Essam Alarbashli)، مطور ومصمم مستقل. أقيم في مدينة الجزائر وأعمل مع عملاء في السعودية والجزائر وأي مكان آخر.',
+    photo: 'صورة عصام',
+    more: 'أتحدث العربية والإنجليزية، والفرنسية بمستوى أساسي. وأدرس أيضاً علوم الحاسوب والذكاء الاصطناعي حتى 2028.',
+  },
+  end: { title: 'شاهد موقعك قبل أن تدفع ثمنه.', body: 'أخبرني باسم نشاطك وما تقدمه.' },
+};
+
+export const business = { en: businessEn, ar: businessAr };
+export const invite = { line: 'Have a business?', title: 'See what I can build for you' };
