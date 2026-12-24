@@ -127,7 +127,7 @@ export const brand = {
   title: 'Brand design, down to the rules.',
   zino: {
     name: 'Zino Services Auto',
-    body: 'A 24-page brand guideline for a car workshop that looks after Renault and Fiat. It covers the logo, color, type and icons, then how they work on a van, a uniform, an invoice and a post.',
+    body: 'I designed the logo and the full brand for a car workshop that looks after Renault and Fiat. One line draws the car, and the Z stretches out under it like a road. The 24-page guideline covers color, type and icons, and how it all works on a van, a uniform, an invoice and a post.',
     cover: { image: '/img/zino-cover.webp', alt: 'Cover of the Zino Services Auto brand guidelines: a slanted yellow panel beside the logo on black' },
     pages: [
       { label: 'Logo', image: '/img/zino-logo.webp', alt: 'Guideline page: how much empty space to keep around the logo' },
