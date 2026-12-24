@@ -1,8 +1,7 @@
 import type { NextConfig } from 'next';
 
-// The site is served from https://nightraven20x.github.io/essam-portfolio/
-const production = process.env.NODE_ENV === 'production';
-const basePath = process.env.SITE_BASE_PATH ?? (production ? '/essam-portfolio' : '');
+// The site is served from the root of its address, which is set in site/lib/seo.ts.
+const basePath = process.env.SITE_BASE_PATH ?? '';
 
 const config: NextConfig = {
   output: 'export',

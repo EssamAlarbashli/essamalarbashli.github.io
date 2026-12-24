@@ -44,16 +44,16 @@ p { text-wrap: pretty; }
 .theme[aria-checked='true'] svg:first-child, .theme[aria-checked='false'] svg:last-child { opacity: 0; }
 
 /* A button over each floating object. The mouse goes through to the water; keys and screen readers use these. */
-.labels button { position: fixed; z-index: 2; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; }
+.labels a { color: inherit; text-decoration: none; position: fixed; z-index: 2; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; }
 .labels span {
   position: absolute; left: 0; top: calc(var(--size, 50px) * 1.12 + 2px); transform: translateX(-50%); white-space: nowrap;
   font-weight: 600; font-size: clamp(13px, 1.15vw, 17px); line-height: 24px; color: #fff; text-shadow: 0 1px 8px rgb(8 12 70 / 0.75), 0 0 2px rgb(8 12 70 / 0.5);
 }
 .app:not([data-open]) .labels span { pointer-events: auto; cursor: pointer; }
-.labels button:focus-visible { outline: none; }
-.labels button:focus-visible span { outline: 3px solid #fff; outline-offset: 3px; border-radius: 6px; }
+.labels a:focus-visible { outline: none; }
+.labels a:focus-visible span { outline: 3px solid #fff; outline-offset: 3px; border-radius: 6px; }
 [data-open] .labels span { top: 50%; left: auto; right: calc(var(--size) + 22px); transform: translate(6px, -50%); padding: 5px 13px; border-radius: 99px; background: var(--ink); color: var(--deck); text-shadow: none; font-size: 14px; opacity: 0; transition: opacity 0.15s var(--out), transform 0.15s var(--out); }
-[data-open] .labels button { z-index: 4; }
+[data-open] .labels a { z-index: 4; }
 [data-open] .labels :is([data-hover], :focus-visible) span { opacity: 1; transform: translate(0, -50%); }
 
 /* ---------- a page beside the pool ---------- */
@@ -311,7 +311,7 @@ dd { font-weight: 500; }
 /* Without WebGL the pool is a plain list. */
 [data-flat] > canvas { display: none; }
 [data-flat]:not([data-open]) .labels { position: fixed; inset: 64px 0 0; display: grid; align-content: center; justify-items: start; gap: 6px; padding: var(--gut, 6vw); }
-[data-flat]:not([data-open]) .labels button { position: static; width: auto; height: auto; opacity: 1; pointer-events: auto; transform: none !important; }
+[data-flat]:not([data-open]) .labels a { position: static; width: auto; height: auto; opacity: 1; pointer-events: auto; transform: none !important; }
 [data-flat]:not([data-open]) .labels span { position: static; transform: none; color: var(--ink); text-shadow: none; font-size: var(--t-sub); line-height: 1.5; }
 [data-flat] .room { right: 0; }
 

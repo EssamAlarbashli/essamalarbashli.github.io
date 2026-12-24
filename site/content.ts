@@ -5,7 +5,8 @@ export const person = {
   name: 'Essam Alarbashli',
   email: 'essamalarbashli@gmail.com',
   linkedin: 'https://www.linkedin.com/in/essam-alarbashli-902b47243/',
-  github: 'https://github.com/NightRaven20x',
+  github: 'https://github.com/essamalarbashli',
+  behance: 'https://www.behance.net/essamhesham2',
 };
 
 /** Laid in small tiles on the floor of the pool. */
@@ -25,12 +26,13 @@ export const floating = [
   { id: 'contact', label: 'Say hi' },
 ] as const;
 
+/** `about` is the text Google shows under the page's title. */
 export const projects = [
-  { slug: 'triangle-events', title: 'Triangle Events', line: 'A website and staff portal for a Saudi events company.' },
-  { slug: 'hiking-seekers', title: 'Hiking Seekers', line: 'A trip booking site for guided day hikes from Algiers.' },
-  { slug: 'club-websites', title: 'Club websites', line: 'Four event sites, built with my club team.' },
-  { slug: 'brand-design', title: 'Brand design', line: 'A car workshop, a wellness clinic and a design competition.' },
-  { slug: 'horror-game', title: 'Horror game', line: 'A first-person game in Unity, still in development.' },
+  { slug: 'triangle-events', title: 'Triangle Events', line: 'A website and staff portal for a Saudi events company.', about: 'Case study by Essam Alarbashli: an Arabic and English website for a Saudi events company, with a private portal where staff edit, preview and publish.' },
+  { slug: 'hiking-seekers', title: 'Hiking Seekers', line: 'A trip booking site for guided day hikes from Algiers.', about: 'Case study by Essam Alarbashli: a trip booking site for guided day hikes from Algiers, in English, French and Arabic, with requests confirmed by the team.' },
+  { slug: 'club-websites', title: 'Club websites', line: 'Four event sites, built with my club team.', about: 'Arena 26, Jammy Jam, Elevate 2026 and Ignite: four student event websites from the NIT Computer Society in Algiers, and what Essam Alarbashli did on each.' },
+  { slug: 'brand-design', title: 'Brand design', line: 'A car workshop, a wellness clinic and a design competition.', about: 'Brand design by Essam Alarbashli: the logo and guideline for Zino Services Auto, a guideline for ADALYN Wellness Clinic, and the Elevate 2026 branding.' },
+  { slug: 'horror-game', title: 'Horror game', line: 'A first-person game in Unity, still in development.', about: 'A first-person horror game in Unity, set in a university at night. Essam Alarbashli leads development in a team of four. Still in development.' },
 ];
 
 export const ui = { back: 'Back to the pool', next: 'Swim to', close: 'Close', day: 'Day', night: 'Night' };

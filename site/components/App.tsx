@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { contact, floating, hello, person, projects, ui } from '@/content';
+import { card as cardWords, floating, hello, person, ui } from '@/content';
+import { titleOf } from '@/lib/seo';
 import { asset } from '@/lib/asset';
 import { homeLayout, homeWords, laneLayout } from '@/lib/pool/layout';
 import type { Pool } from '@/lib/pool/pool';
@@ -13,10 +14,11 @@ const BASE = `${asset('')}/`;
 
 // A preview that is not served from its own address keeps the page in the hash instead.
 const HASHED = BASE.startsWith('.');
-const pathOf = (room: string | null) => (HASHED ? `#${room ?? ''}` : !room ? BASE : room === 'about' ? `${BASE}#about` : `${BASE}work/${room}/`);
+const pathOf = (room: string | null) => (HASHED ? `#${room ?? ''}` : !room ? BASE : room === 'contact' ? `${BASE}#contact` : room === 'about' ? `${BASE}about/` : `${BASE}work/${room}/`);
 const roomAt = ({ pathname, hash }: Location) => {
   const slug = /work\/([\w-]+)/.exec(pathname)?.[1];
   if (slug && ROOMS[slug]) return slug;
+  if (/\/about\/?$/.test(pathname)) return 'about';
   if (ROOMS[hash.slice(1)]) return hash.slice(1);
   return hash === '#club' ? 'about' : null;
 };
@@ -29,7 +31,7 @@ export function App({ initial = null }: { initial?: string | null }) {
   const [night, setNight] = useState(true);
   const [failed, setFailed] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const labels = useRef<Record<string, HTMLButtonElement | null>>({});
+  const labels = useRef<Record<string, HTMLAnchorElement | null>>({});
   const scroller = useRef<HTMLElement>(null);
   const pool = useRef<Pool | null>(null);
   const now = useRef(room);
@@ -121,8 +123,7 @@ export function App({ initial = null }: { initial?: string | null }) {
   }, [night]);
 
   useEffect(() => {
-    const title = room === 'about' ? 'About' : projects.find((p) => p.slug === room)?.title;
-    document.title = title ? `${title} · ${person.name}` : person.name;
+    document.title = titleOf(room);
   }, [room]);
 
   useEffect(() => {
@@ -154,18 +155,23 @@ export function App({ initial = null }: { initial?: string | null }) {
 
       <nav className="labels" aria-label="Pages">
         {floating.map(({ id, label }) => (
-          <button
-            key={id} ref={(el) => { labels.current[id] = el; }}
+          <a
+            key={id} href={pathOf(id)} ref={(el) => { labels.current[id] = el; }}
             data-hover={hover === id ? '' : undefined} aria-current={room === id ? 'page' : undefined}
-            onClick={() => open(id)} onFocus={() => pool.current?.point(id)} onBlur={() => pool.current?.point(null)}
+            onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(id); }} onFocus={() => pool.current?.point(id)} onBlur={() => pool.current?.point(null)}
             onPointerEnter={() => pool.current?.point(id)} onPointerLeave={() => pool.current?.point(null)}
           >
             <span>{label}</span>
-          </button>
+          </a>
         ))}
       </nav>
 
-      {!room && <h1 className="sr">{person.name}. {hello.lines.join(' ')}</h1>}
+      {!room && (
+        <div className="sr">
+          <h1>{person.name}. {hello.lines.join(' ')}</h1>
+          <p>{cardWords.role} in {cardWords.place}. {cardWords.back}</p>
+        </div>
+      )}
       {Room && (
         <main className="room" ref={scroller} key={room} data-leaving={leaving ? '' : undefined} tabIndex={-1}>
           <Room go={open} />

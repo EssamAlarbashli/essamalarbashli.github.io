@@ -1,22 +1,23 @@
 import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/alexandria';
 import './globals.css';
+import { person } from '@/content';
+import { SHARE, SITE, description, titleOf } from '@/lib/seo';
 
-const description =
-  'Full-stack developer and UI/UX designer in Algiers. Websites with admin panels, designed in Figma and built with React and Next.js, in English and Arabic.';
-const url = 'https://nightraven20x.github.io/essam-portfolio/';
 
 export const metadata: Metadata = {
-  title: 'Essam Alarbashli',
+  metadataBase: new URL(SITE),
+  title: titleOf(null),
   description,
-  alternates: { canonical: url },
+  alternates: { canonical: SITE },
   openGraph: {
     type: 'website',
-    url,
-    title: 'Essam Alarbashli, full-stack developer and UI/UX designer',
+    url: SITE,
+    siteName: person.name,
+    title: titleOf(null),
     description,
     // Chat apps remember a picture by its address, so give a new picture a new name.
-    images: [{ url: `${url}img/pool-preview.jpg`, width: 1200, height: 630, alt: 'A swimming pool from above, with Essam’s projects floating in it' }],
+    images: [{ url: SHARE, width: 1200, height: 630, alt: 'A swimming pool from above, with Essam’s projects floating in it' }],
   },
   twitter: { card: 'summary_large_image' },
 };

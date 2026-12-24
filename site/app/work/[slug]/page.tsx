@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { App } from '@/components/App';
-import { person, projects } from '@/content';
+import { projects } from '@/content';
+import { SHARE, SITE, titleOf } from '@/lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -10,13 +11,13 @@ export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug)!;
-  const url = `https://nightraven20x.github.io/essam-portfolio/work/${slug}/`;
-  const title = `${project.title} · ${person.name}`;
+  const url = `${SITE}work/${slug}/`;
+  const title = titleOf(slug);
   return {
     title,
-    description: project.line,
+    description: project.about,
     alternates: { canonical: url },
-    openGraph: { type: 'article', url, title, description: project.line, images: ['https://nightraven20x.github.io/essam-portfolio/img/pool-preview.jpg'] },
+    openGraph: { type: 'article', url, title, description: project.about, images: [SHARE] },
   };
 }
 
