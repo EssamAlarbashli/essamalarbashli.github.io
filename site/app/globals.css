@@ -110,9 +110,6 @@ dd { font-weight: 500; }
 
 .zino img { width: 100%; border-radius: clamp(14px, 2.4cqw, 28px); box-shadow: var(--shadow); }
 .zino .words { margin: clamp(24px, 4cqw, 44px) 0 0; }
-.in-use { margin-bottom: clamp(28px, 6cqw, 72px); }
-.pair { display: flex; gap: clamp(12px, 2.4cqw, 28px); margin-top: clamp(12px, 2.4cqw, 28px); }
-.pair img { flex: 1.778 1 0; min-width: 0; height: auto; } .pair img:last-child { flex-grow: 1.004; }
 .linen { --ink: #2e3f55; display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px clamp(28px, 6cqw, 80px); align-items: center; margin-top: clamp(28px, 5vh, 56px); padding: clamp(24px, 5cqw, 68px) !important; border-radius: 28px; box-shadow: var(--shadow); background: #f7f0e8; color: #2e3f55; }
 .linen img { border-radius: 10px; box-shadow: 0 24px 50px -20px rgb(46 63 85 / 0.45); }
 .linen .words { margin: 0; }
