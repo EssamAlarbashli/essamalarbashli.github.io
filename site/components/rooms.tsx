@@ -130,17 +130,29 @@ function Sites({ go }: RoomProps) {
   );
 }
 
-const BRAND: Chapter[] = [{ id: 'clinic', label: 'ADALYN' }, { id: 'colour', label: 'Color' }, { id: 'rules', label: 'The rules' }, { id: 'event', label: 'Elevate' }];
+const BRAND: Chapter[] = [{ id: 'zino', label: 'Zino' }, { id: 'clinic', label: 'ADALYN' }, { id: 'event', label: 'Elevate' }];
 function Brand({ go }: RoomProps) {
   return (
     <article className="page" style={{ '--tint': '#b58e4c' } as CSSProperties}>
       <Chapters items={BRAND} />
       <header className="intro first"><h1>{brand.title}</h1></header>
+      <section id="zino" className="zino">
+        <Rise><Pic src={brand.zino.cover.image} alt={brand.zino.cover.alt} w={1600} h={900} eager /></Rise>
+        <Text title={brand.zino.name} body={brand.zino.body} />
+      </section>
+      <Tour w={1400} h={786} stops={brand.zino.pages} />
+      <section className="zino in-use">
+        <Rise><Pic src={brand.zino.van.image} alt={brand.zino.van.alt} w={1600} h={750} /></Rise>
+        <Rise className="pair">
+          <Pic src={brand.zino.polo.image} alt={brand.zino.polo.alt} w={1280} h={720} />
+          <Pic src={brand.zino.post.image} alt={brand.zino.post.alt} w={900} h={896} />
+        </Rise>
+      </section>
       <section id="clinic" className="linen">
         <Rise><Pic src={brand.card.image} alt={brand.card.alt} w={1003} h={648} eager /></Rise>
         <Rise className="words"><h2>{brand.name}</h2><p>{brand.body}</p></Rise>
       </section>
-      <section id="colour">
+      <section>
         <Rise className="bars">
           {brand.colours.map((c) => <div key={c.name} style={{ flexGrow: c.share, background: c.hex, color: ['Navy', 'Dusty blue'].includes(c.name) ? '#fff' : '#17150f' }}><b>{c.name}</b></div>)}
         </Rise>

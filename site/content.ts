@@ -29,7 +29,7 @@ export const projects = [
   { slug: 'triangle-events', title: 'Triangle Events', line: 'A website and staff portal for a Saudi events company.' },
   { slug: 'hiking-seekers', title: 'Hiking Seekers', line: 'A trip booking site for guided day hikes from Algiers.' },
   { slug: 'club-websites', title: 'Club websites', line: 'Four event sites, built with my club team.' },
-  { slug: 'brand-design', title: 'Brand design', line: 'A wellness clinic and a design competition.' },
+  { slug: 'brand-design', title: 'Brand design', line: 'A car workshop, a wellness clinic and a design competition.' },
   { slug: 'horror-game', title: 'Horror game', line: 'A first-person game in Unity, still in development.' },
 ];
 
@@ -125,6 +125,20 @@ export const sites = {
 export const brand = {
   label: 'My work: brand design',
   title: 'Brand design, down to the rules.',
+  zino: {
+    name: 'Zino Services Auto',
+    body: 'A 24-page brand guideline for a car workshop that looks after Renault and Fiat. It covers the logo, color, type and icons, then how they work on a van, a uniform, an invoice and a post.',
+    cover: { image: '/img/zino-cover.webp', alt: 'Cover of the Zino Services Auto brand guidelines: a slanted yellow panel beside the logo on black' },
+    pages: [
+      { label: 'Logo', image: '/img/zino-logo.webp', alt: 'Guideline page: how much empty space to keep around the logo' },
+      { label: 'Color', image: '/img/zino-colour.webp', alt: 'Guideline page: how much yellow, black, white and red to use, with their codes' },
+      { label: 'Type', image: '/img/zino-type.webp', alt: 'Guideline page: the two typefaces, Zalando Sans Expanded and Zalando Sans' },
+      { label: 'Shapes', image: '/img/zino-shapes.webp', alt: 'Guideline page: the slant, the car line and the red spot' },
+    ],
+    van: { image: '/img/zino-van.webp', alt: 'A black service van with the Zino logo on its side' },
+    polo: { image: '/img/zino-polo.webp', alt: 'A black workshop polo with yellow cuffs, front and back' },
+    post: { image: '/img/zino-post.webp', alt: 'A social media post in French asking if your brakes are squeaking' },
+  },
   name: 'ADALYN Wellness Clinic',
   body: 'A brand guideline and business card for a doctor-led clinic in Algiers. The clinic supplied its logo, and I built the rest around it. It covers color, type, layout and tone of voice, in English, French and Arabic.',
   card: { image: '/img/adalyn-card.webp', alt: 'ADALYN business card: the logo on warm linen, with blue watercolor flowers and a thin gold line in the corner' },
