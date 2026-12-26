@@ -70,7 +70,7 @@ export const skills = {
     { name: 'Websites', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'] },
     { name: 'Design', items: ['Figma', 'UI/UX design', 'Arabic and English layouts'] },
     { name: 'Data and servers', items: ['Node.js', 'PostgreSQL', 'Supabase'] },
-    { name: 'I’ve also used', items: ['React Native', 'Unity', 'Python', 'Machine learning models', 'C', 'Assembly'] },
+    { name: 'I’ve also used', items: ['React Native', 'Unity', 'Python', 'Machine learning models', 'C'] },
   ],
   note: 'I use AI tools to support my work. In progress: ClothTech, an AI wardrobe app in React Native.',
 };
