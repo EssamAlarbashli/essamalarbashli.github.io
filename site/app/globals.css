@@ -33,7 +33,9 @@ p { text-wrap: pretty; }
 /* ---------- always there ---------- */
 .app > header { position: fixed; z-index: 5; inset: 0 0 auto; height: 64px; display: flex; align-items: center; gap: 10px 22px; padding: 0 clamp(16px, 4.5vw, 64px); pointer-events: none; }
 .app > header > * { pointer-events: auto; }
-.name { font-weight: 600; font-size: 18px; letter-spacing: -0.02em; line-height: 44px; text-decoration: none; }
+.name { display: flex; align-items: center; gap: 11px; font-weight: 600; font-size: 18px; letter-spacing: -0.02em; line-height: 44px; text-decoration: none; }
+/* The small logo: the ع of عصام, which also reads as an E. */
+.name svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
 .back { font-weight: 500; font-size: var(--t-note); line-height: 44px; text-decoration: none; color: var(--soft); transition: color 0.2s ease; }
 .back i { display: inline-block; font-style: normal; transition: transform 0.2s var(--out); }
 .theme { position: relative; margin-left: auto; width: 68px; height: 44px; display: grid; place-items: center; }
@@ -370,8 +372,7 @@ dd { font-weight: 500; }
   .card { width: min(82vw, 330px, (100dvh - 170px) * 0.7); } .lean { aspect-ratio: 0.7; }
   .front img { width: 100%; right: -4%; top: 8%; } .back-side img { width: 66%; right: -14%; bottom: 27%; } .front { background-size: auto 130%; } .front strong { font-size: 38px; } .front p { font-size: 16px; }
   .deck { gap: 8px; margin: 20px -8vw 0; } .deck :is(button, a) { padding: 0 17px; font-size: var(--t-note); }
-  [data-open] .name { font-size: 0; } [data-open] .name::first-letter { font-size: 0; }
-  [data-open] .name { display: none; }
+  [data-open] .name span { display: none; }
 }
 @media (min-width: 701px) and (max-width: 1000px) and (orientation: landscape) {
   .facts { grid-template-columns: 1fr 1fr; } .facts > :last-child { grid-column: 1 / -1; }

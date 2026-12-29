@@ -147,7 +147,10 @@ export function App({ initial = null }: { initial?: string | null }) {
       <canvas ref={canvas} aria-hidden="true" />
 
       <header>
-        <a className="name" href={pathOf(null)} onClick={(e) => { e.preventDefault(); open(null); }}>{person.name}</a>
+        <a className="name" href={pathOf(null)} onClick={(e) => { e.preventDefault(); open(null); }}>
+          <svg viewBox="0 0 85 85" aria-hidden="true"><path d="M32 0v32H0v53h85V64H21V53h64V32H53V21h32V0Z" /></svg>
+          <span>{person.name}</span>
+        </a>
         {room && <a className="back" href={pathOf(null)} onClick={(e) => { e.preventDefault(); open(null); }}><i aria-hidden="true">←</i> {room === 'business-ar' ? business.ar.back : ui.back}</a>}
         {!room && <a className="door" href={pathOf('business')} onClick={(e) => { e.preventDefault(); open('business'); }}>{floating[1].label}</a>}
         <button className="theme" role="switch" aria-checked={night} aria-label="Night mode" onClick={flip}>
