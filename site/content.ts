@@ -38,7 +38,7 @@ export const clientLane = ['business', 'triangle-events', 'hiking-seekers', 'con
 export const projects = [
   { slug: 'triangle-events', title: 'Triangle Events', line: 'A website and staff portal for a Saudi events company.', about: 'Case study by Essam Alarbashli: an Arabic and English website for a Saudi events company, with a private portal where staff edit, preview and publish.' },
   { slug: 'hiking-seekers', title: 'Hiking Seekers', line: 'A trip booking site for guided day hikes from Algiers.', about: 'Case study by Essam Alarbashli: a trip booking site for guided day hikes from Algiers, in English, French and Arabic, with requests confirmed by the team.' },
-  { slug: 'club-websites', title: 'Club websites', line: 'Four event sites, built with my club team.', about: 'Arena 26, Jammy Jam, Elevate 2026 and Ignite: four student event websites from the NIT Computer Society in Algiers, and what Essam Alarbashli did on each.' },
+  { slug: 'club-websites', title: 'Club websites', line: 'Four event sites, built with my club team.', about: 'Arena 26, Jammy Jam, Elevate 2026 and Ignite: four student event websites from the Numidia Computer Society in Algiers, and what Essam Alarbashli did on each.' },
   { slug: 'brand-design', title: 'Brand design', line: 'A car workshop, a wellness clinic and a design competition.', about: 'Brand design by Essam Alarbashli: the logo and guideline for Zino Services Auto, a guideline for ADALYN Wellness Clinic, and the Elevate 2026 branding.' },
   { slug: 'horror-game', title: 'Horror game', line: 'A first-person game in Unity, still in development.', about: 'A first-person horror game in Unity, set in a university at night. Essam Alarbashli leads development in a team of four. Still in development.' },
 ];
@@ -187,7 +187,7 @@ export const game = {
 
 export const club = {
   title: 'I also run the events.',
-  body: 'I’m Vice President of the NIT Computer Society in Algiers, about 200 members. Before that I led its development team.',
+  body: 'I’m Vice President of the Numidia Computer Society in Algiers, about 200 members. Before that I led its development team.',
   photos: [
     { title: 'ARC’26', body: 'Media Manager for a two-day symposium on AI, robotics and cybersecurity. I interviewed the speakers.', image: '/img/arc26_01.webp', alt: 'Essam interviewing a speaker at ARC’26', ratio: 1.5 },
     { title: 'NCS HACK 3.0', body: 'Event Manager for our three-day hackathon in June 2026.', image: '/img/ncshack.webp', alt: 'Essam with a teammate at NCS HACK', ratio: 1.299 },

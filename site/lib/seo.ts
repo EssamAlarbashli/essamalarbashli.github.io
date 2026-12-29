@@ -27,7 +27,7 @@ export const personData = {
   address: { '@type': 'PostalAddress', addressLocality: 'Algiers', addressCountry: 'DZ' },
   affiliation: [
     { '@type': 'CollegeOrUniversity', name: 'Numidia Institute of Technology' },
-    { '@type': 'Organization', name: 'NIT Computer Society', description: club.body },
+    { '@type': 'Organization', name: 'Numidia Computer Society', description: club.body },
   ],
   knowsLanguage: ['ar', 'en', 'fr'],
   knowsAbout: skills.groups.slice(0, 3).flatMap((g) => g.items),
